@@ -54,6 +54,39 @@ ROUTES = [
     ("POST", re.compile(r"^/finance/payments/(?P<payment_id>[^/]+)/receipt$"),
      "confirm_payment"),
     ("GET", re.compile(r"^/finance/overview$"), "finance_overview"),
+    ("POST", re.compile(r"^/equipment/shuttles$"), "register_shuttle"),
+    ("GET", re.compile(r"^/equipment/shuttles$"), "list_shuttles"),
+    ("GET", re.compile(r"^/equipment/shuttles/(?P<trip_id>[^/]+)$"),
+     "get_shuttle"),
+    ("POST", re.compile(r"^/equipment/devices$"), "register_device"),
+    ("GET", re.compile(r"^/equipment/devices$"), "list_devices"),
+    ("GET", re.compile(r"^/equipment/devices/(?P<device_id>[^/]+)$"),
+     "get_device"),
+    ("POST", re.compile(r"^/equipment/requests$"), "create_equip_request"),
+    ("GET", re.compile(r"^/equipment/requests$"), "list_equip_requests"),
+    ("GET", re.compile(r"^/equipment/requests/(?P<rid>[^/]+)$"),
+     "get_equip_request"),
+    ("POST", re.compile(r"^/equipment/requests/(?P<rid>[^/]+)/withdraw$"),
+     "withdraw_equip_request"),
+    ("POST", re.compile(r"^/equipment/requests/(?P<rid>[^/]+)/pickup$"),
+     "pickup_equip_request"),
+    ("POST", re.compile(r"^/equipment/requests/(?P<rid>[^/]+)/handback$"),
+     "handback_equip_request"),
+    ("POST", re.compile(r"^/equipment/devices/(?P<device_id>[^/]+)/close-return$"),
+     "close_device_return"),
+    ("POST", re.compile(r"^/equipment/trips/(?P<trip_id>[^/]+)/load$"),
+     "load_device"),
+    ("POST", re.compile(r"^/equipment/trips/(?P<trip_id>[^/]+)/sign$"),
+     "sign_device"),
+    ("POST", re.compile(r"^/equipment/plans$"), "create_equip_plan"),
+    ("GET", re.compile(r"^/equipment/plans$"), "list_equip_plans"),
+    ("GET", re.compile(r"^/equipment/plans/(?P<plan_id>[^/]+)$"),
+     "get_equip_plan"),
+    ("GET", re.compile(r"^/equipment/handoffs$"), "list_handoffs"),
+    ("GET", re.compile(r"^/equipment/handoffs/(?P<handoff_id>[^/]+)$"),
+     "get_handoff"),
+    ("GET", re.compile(r"^/equipment/clock$"), "equipment_clock"),
+    ("GET", re.compile(r"^/equipment/overview$"), "equipment_overview"),
     ("POST", re.compile(r"^/admin/reset$"), "reset"),
     ("GET", re.compile(r"^/audit/events$"), "audit_events"),
     ("GET", re.compile(r"^/health$"), "health"),
@@ -194,6 +227,80 @@ class Api:
                 raise EventError("invalid_field",
                                  "cutoff_min must be an integer", 422)
         return 200, self.service.finance_overview(cutoff)
+
+    # ----------------------------------------------------------- equipment
+    def _register_shuttle(self, kw, query, body):
+        return 201, self.service.register_shuttle(body)
+
+    def _list_shuttles(self, kw, query, body):
+        return 200, self.service.list_shuttles()
+
+    def _get_shuttle(self, kw, query, body):
+        return 200, self.service.get_shuttle(kw["trip_id"])
+
+    def _register_device(self, kw, query, body):
+        return 201, self.service.register_device(body)
+
+    def _list_devices(self, kw, query, body):
+        return 200, self.service.list_devices()
+
+    def _get_device(self, kw, query, body):
+        return 200, self.service.get_device(kw["device_id"])
+
+    def _create_equip_request(self, kw, query, body):
+        return 201, self.service.create_equipment_request(body)
+
+    def _list_equip_requests(self, kw, query, body):
+        return 200, self.service.list_equipment_requests()
+
+    def _get_equip_request(self, kw, query, body):
+        return 200, self.service.get_equipment_request(kw["rid"])
+
+    def _withdraw_equip_request(self, kw, query, body):
+        result = self.service.withdraw_equipment_request(kw["rid"], body)
+        return (200 if result["replayed"] else 201), result
+
+    def _pickup_equip_request(self, kw, query, body):
+        result = self.service.pickup_request(kw["rid"], body)
+        return (200 if result["replayed"] else 201), result
+
+    def _handback_equip_request(self, kw, query, body):
+        result = self.service.handback_request(kw["rid"], body)
+        return (200 if result["replayed"] else 201), result
+
+    def _close_device_return(self, kw, query, body):
+        result = self.service.close_device_return(kw["device_id"], body)
+        return (200 if result["replayed"] else 201), result
+
+    def _load_device(self, kw, query, body):
+        result = self.service.load_device(kw["trip_id"], body)
+        return (200 if result["replayed"] else 201), result
+
+    def _sign_device(self, kw, query, body):
+        result = self.service.sign_device(kw["trip_id"], body)
+        return (200 if result["replayed"] else 201), result
+
+    def _create_equip_plan(self, kw, query, body):
+        return 201, self.service.create_equipment_plan(body)
+
+    def _list_equip_plans(self, kw, query, body):
+        return 200, self.service.list_equipment_plans()
+
+    def _get_equip_plan(self, kw, query, body):
+        return 200, self.service.get_equipment_plan(kw["plan_id"])
+
+    def _list_handoffs(self, kw, query, body):
+        action = query.get("action", [None])[0]
+        return 200, self.service.list_handoffs(action)
+
+    def _get_handoff(self, kw, query, body):
+        return 200, self.service.get_handoff(kw["handoff_id"])
+
+    def _equipment_clock(self, kw, query, body):
+        return 200, self.service.equipment_clock()
+
+    def _equipment_overview(self, kw, query, body):
+        return 200, self.service.equipment_overview()
 
     def _reset(self, kw, query, body):
         self.service.reset()

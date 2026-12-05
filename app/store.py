@@ -24,6 +24,12 @@ SUBSIDY_RULES = "subsidy_rules"
 SETTLEMENTS = "settlements"
 PAYMENTS = "payments"
 REQUESTS = "request_log"
+EQUIPMENT = "equipment"
+SHUTTLES = "shuttles"
+EQUIP_REQUESTS = "equip_requests"
+EQUIP_PLANS = "equip_plans"
+EQUIP_HANDOFFS = "equip_handoffs"
+EQUIP_CLOCKS = "equip_clocks"
 
 PREFIX = {
     STATIONS: "st",
@@ -38,6 +44,12 @@ PREFIX = {
     SETTLEMENTS: "stle",
     PAYMENTS: "pm",
     REQUESTS: "rq",
+    EQUIPMENT: "eq",
+    SHUTTLES: "sh",
+    EQUIP_REQUESTS: "er",
+    EQUIP_PLANS: "ep",
+    EQUIP_HANDOFFS: "ho",
+    EQUIP_CLOCKS: "ecl",
 }
 
 
@@ -61,6 +73,12 @@ class Store:
         self.settlements: dict = {}
         self.payments: dict = {}
         self.request_log: dict = {}
+        self.equipment: dict = {}
+        self.shuttles: dict = {}
+        self.equip_requests: dict = {}
+        self.equip_plans: dict = {}
+        self.equip_handoffs: dict = {}
+        self.equip_clocks: dict = {}
         self.seq = 0
         self._io = threading.Lock()
         if path:
@@ -87,6 +105,12 @@ class Store:
             SETTLEMENTS: self.settlements,
             PAYMENTS: self.payments,
             REQUESTS: self.request_log,
+            EQUIPMENT: self.equipment,
+            SHUTTLES: self.shuttles,
+            EQUIP_REQUESTS: self.equip_requests,
+            EQUIP_PLANS: self.equip_plans,
+            EQUIP_HANDOFFS: self.equip_handoffs,
+            EQUIP_CLOCKS: self.equip_clocks,
         }
 
     # -------------------------------------------------------------- allocation

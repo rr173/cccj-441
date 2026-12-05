@@ -1,0 +1,1641 @@
+{
+  "journal_path": "/tmp/tmpr_icw7ho/equipment-journal.jsonl",
+  "base": "http://127.0.0.1:37381",
+  "checks": {
+    "A_east_uses_north_device": {
+      "ok": true,
+      "detail": [
+        "SA-WC-N1"
+      ]
+    },
+    "A_west_uses_south_device": {
+      "ok": true,
+      "detail": [
+        "SA-WC-S1"
+      ]
+    },
+    "A_both_requests_supported": {
+      "ok": true,
+      "detail": null
+    },
+    "A_swap_counterfactual_south_late": {
+      "ok": true,
+      "detail": null
+    },
+    "A_swap_counterfactual_north_on_time": {
+      "ok": true,
+      "detail": null
+    },
+    "A_all_steps_executed": {
+      "ok": true,
+      "detail": {
+        "steps": 14
+      }
+    },
+    "A_both_closed_on_time": {
+      "ok": true,
+      "detail": {
+        "SA-WC-N1": {
+          "status": "returned",
+          "closed_at_min": 95
+        },
+        "SA-WC-S1": {
+          "status": "returned",
+          "closed_at_min": 98
+        }
+      }
+    },
+    "A_clock_ends_98": {
+      "ok": true,
+      "detail": {
+        "clock_min": 98
+      }
+    },
+    "A_handoff_replay_exactly_once": {
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "replayed": true,
+        "handoff": "ho-0003"
+      }
+    },
+    "B_p1_original_on_time_chain": {
+      "ok": true,
+      "detail": {
+        "device_id": "LB-WC1",
+        "category": "轮椅",
+        "lender_station_id": "north",
+        "deadline_min": 420,
+        "live_status": "at_lender",
+        "return_status": "on_time",
+        "planned_back_min": 410,
+        "deadline_slack": 10,
+        "checkpoint_overdue": false,
+        "route": [
+          {
+            "trip_id": "LB-NW-1",
+            "phase": "outbound",
+            "from": "north",
+            "to": "west",
+            "depart": 310,
+            "arrive": 320
+          },
+          {
+            "trip_id": "LB-WE-1",
+            "phase": "outbound",
+            "from": "west",
+            "to": "east",
+            "depart": 325,
+            "arrive": 335
+          },
+          {
+            "trip_id": "LB-EW-1",
+            "phase": "return",
+            "from": "east",
+            "to": "west",
+            "depart": 385,
+            "arrive": 395
+          },
+          {
+            "trip_id": "LB-WN-1",
+            "phase": "return",
+            "from": "west",
+            "to": "north",
+            "depart": 400,
+            "arrive": 410
+          }
+        ],
+        "notes": []
+      }
+    },
+    "B_p2_overdue_flag": {
+      "ok": true,
+      "detail": [
+        "arrival_reached_unsigned_exits_allocatable_pool"
+      ]
+    },
+    "B_p2_rerouted_outbound": {
+      "ok": true,
+      "detail": [
+        "LB-WE-2",
+        "LB-EW-1",
+        "LB-WN-1"
+      ]
+    },
+    "B_p2_pickup_moved_to_360_late": {
+      "ok": true,
+      "detail": null
+    },
+    "B_p2_removed_missed_connection": {
+      "ok": true,
+      "detail": {
+        "WE-1": [],
+        "WE-2": [
+          "LB-WC1"
+        ]
+      }
+    },
+    "B_old_manifest_revoked_step_rejected": {
+      "ok": true,
+      "detail": {
+        "code": "plan_superseded",
+        "message": "manifest ep-0030 was superseded by ep-0033 and no longer schedules load for device LB-WC1 on shuttle LB-WE-1; fetch the current manifest"
+      }
+    },
+    "B_late_sign_recorded_10": {
+      "ok": true,
+      "detail": {
+        "at_min": 330,
+        "late_minutes": 10,
+        "planned_arrive_min": 320,
+        "station_id": "west"
+      }
+    },
+    "B_sign_replay_once": {
+      "ok": true,
+      "detail": null
+    },
+    "B_scheduled_pickup_blocked": {
+      "ok": true,
+      "detail": {
+        "code": "pickup_not_ready",
+        "message": "the whole set for request LB-REQ1 cannot be picked up at minute 340: LB-WC1 not signed in at east (now west/outbound_transfer)"
+      }
+    },
+    "B_late_pickup_20": {
+      "ok": true,
+      "detail": {
+        "at_min": 360,
+        "late_minutes": 20,
+        "planned_start_min": 340
+      }
+    },
+    "B_late_handback_10": {
+      "ok": true,
+      "detail": null
+    },
+    "B_p3_late_chain": {
+      "ok": true,
+      "detail": {
+        "device_id": "LB-WC1",
+        "category": "轮椅",
+        "lender_station_id": "north",
+        "deadline_min": 420,
+        "live_status": "at_station",
+        "return_status": "late",
+        "planned_back_min": 425,
+        "deadline_slack": -5,
+        "checkpoint_overdue": false,
+        "route": [
+          {
+            "trip_id": "LB-EW-2",
+            "phase": "return",
+            "from": "east",
+            "to": "west",
+            "depart": 400,
+            "arrive": 410
+          },
+          {
+            "trip_id": "LB-WN-2",
+            "phase": "return",
+            "from": "west",
+            "to": "north",
+            "depart": 415,
+            "arrive": 425
+          }
+        ],
+        "notes": [
+          "only_late_chain_available"
+        ]
+      }
+    },
+    "B_p3_summary_late_one": {
+      "ok": true,
+      "detail": null
+    },
+    "B_closed_late": {
+      "ok": true,
+      "detail": {
+        "arrived_at_min": 425,
+        "category": "轮椅",
+        "closed_at_min": 425,
+        "deadline_min": 420,
+        "handed_back_at_min": 390,
+        "id": "LB-WC1",
+        "leg": null,
+        "lender_station_id": "north",
+        "loaded_at_min": 415,
+        "location_station_id": "north",
+        "phase": "closed",
+        "registered_at_min": 98,
+        "request_id": "LB-REQ1",
+        "status": "returned",
+        "use_end_min": 380,
+        "use_start_min": 340
+      }
+    },
+    "restart_plans_rebuilt": {
+      "ok": true,
+      "detail": {
+        "latest": "ep-0044",
+        "p3": "ep-0044"
+      }
+    },
+    "restart_device_returned": {
+      "ok": true,
+      "detail": {
+        "arrived_at_min": 425,
+        "category": "轮椅",
+        "closed_at_min": 425,
+        "deadline_min": 420,
+        "handed_back_at_min": 390,
+        "id": "LB-WC1",
+        "leg": null,
+        "lender_station_id": "north",
+        "loaded_at_min": 415,
+        "location_station_id": "north",
+        "phase": "closed",
+        "registered_at_min": 98,
+        "request_id": "LB-REQ1",
+        "status": "returned",
+        "use_end_min": 380,
+        "use_start_min": 340
+      }
+    },
+    "restart_handoffs_rebuilt": {
+      "ok": true,
+      "detail": {
+        "count": 25
+      }
+    },
+    "restart_sign_replay": {
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "handoff": "ho-0035"
+      }
+    },
+    "restart_close_replay": {
+      "ok": true,
+      "detail": null
+    },
+    "restart_clock": {
+      "ok": true,
+      "detail": {
+        "clock_min": 425
+      }
+    }
+  },
+  "scenario_a": {
+    "plan": {
+      "id": "ep-0001",
+      "version": 1,
+      "created_at_min": 0,
+      "summary": {
+        "active_devices": 2,
+        "clock_min": 0,
+        "devices_total": 2,
+        "late_returns": 0,
+        "no_route_devices": 0,
+        "on_time_returns": 2,
+        "open_requests": 2,
+        "requests_total": 2,
+        "returned_devices": 0,
+        "search_complete": true,
+        "seat_assignments": 4,
+        "supported_requests": 2,
+        "trips_total": 8,
+        "withdrawn_requests": 0
+      },
+      "requests": [
+        {
+          "request_id": "SA-REQ-E",
+          "station_id": "east",
+          "window": [
+            40,
+            70
+          ],
+          "requirements": [
+            {
+              "category": "轮椅",
+              "count": 1
+            }
+          ],
+          "status": "open",
+          "supported": true,
+          "reason": null,
+          "device_ids": [
+            "SA-WC-N1"
+          ],
+          "planned_pickup_min": 40,
+          "late_pickup": false,
+          "readiness": "planned"
+        },
+        {
+          "request_id": "SA-REQ-W",
+          "station_id": "west",
+          "window": [
+            50,
+            80
+          ],
+          "requirements": [
+            {
+              "category": "轮椅",
+              "count": 1
+            }
+          ],
+          "status": "open",
+          "supported": true,
+          "reason": null,
+          "device_ids": [
+            "SA-WC-S1"
+          ],
+          "planned_pickup_min": 50,
+          "late_pickup": false,
+          "readiness": "planned"
+        }
+      ],
+      "devices": [
+        {
+          "device_id": "SA-WC-N1",
+          "category": "轮椅",
+          "lender_station_id": "north",
+          "deadline_min": 150,
+          "live_status": "at_lender",
+          "return_status": "on_time",
+          "planned_back_min": 95,
+          "deadline_slack": 55,
+          "checkpoint_overdue": false,
+          "route": [
+            {
+              "trip_id": "SA-NE-1",
+              "phase": "outbound",
+              "from": "north",
+              "to": "east",
+              "depart": 10,
+              "arrive": 25
+            },
+            {
+              "trip_id": "SA-EN-1",
+              "phase": "return",
+              "from": "east",
+              "to": "north",
+              "depart": 75,
+              "arrive": 95
+            }
+          ],
+          "notes": []
+        },
+        {
+          "device_id": "SA-WC-S1",
+          "category": "轮椅",
+          "lender_station_id": "south",
+          "deadline_min": 100,
+          "live_status": "at_lender",
+          "return_status": "on_time",
+          "planned_back_min": 98,
+          "deadline_slack": 2,
+          "checkpoint_overdue": false,
+          "route": [
+            {
+              "trip_id": "SA-SW-1",
+              "phase": "outbound",
+              "from": "south",
+              "to": "west",
+              "depart": 20,
+              "arrive": 40
+            },
+            {
+              "trip_id": "SA-WS-1",
+              "phase": "return",
+              "from": "west",
+              "to": "south",
+              "depart": 82,
+              "arrive": 98
+            }
+          ],
+          "notes": []
+        }
+      ],
+      "vehicle_manifests": [
+        {
+          "trip_id": "SA-NE-1",
+          "route": "north->east",
+          "schedule": [
+            10,
+            25
+          ],
+          "capacity": 2,
+          "used_seats": 1,
+          "items": [
+            {
+              "device_id": "SA-WC-N1",
+              "category": "轮椅",
+              "role": "outbound",
+              "request_id": "SA-REQ-E",
+              "committed": false
+            }
+          ]
+        },
+        {
+          "trip_id": "SA-SW-1",
+          "route": "south->west",
+          "schedule": [
+            20,
+            40
+          ],
+          "capacity": 2,
+          "used_seats": 1,
+          "items": [
+            {
+              "device_id": "SA-WC-S1",
+              "category": "轮椅",
+              "role": "outbound",
+              "request_id": "SA-REQ-W",
+              "committed": false
+            }
+          ]
+        },
+        {
+          "trip_id": "SA-EN-1",
+          "route": "east->north",
+          "schedule": [
+            75,
+            95
+          ],
+          "capacity": 2,
+          "used_seats": 1,
+          "items": [
+            {
+              "device_id": "SA-WC-N1",
+              "category": "轮椅",
+              "role": "return",
+              "request_id": "SA-REQ-E",
+              "committed": false
+            }
+          ]
+        },
+        {
+          "trip_id": "SA-WS-1",
+          "route": "west->south",
+          "schedule": [
+            82,
+            98
+          ],
+          "capacity": 2,
+          "used_seats": 1,
+          "items": [
+            {
+              "device_id": "SA-WC-S1",
+              "category": "轮椅",
+              "role": "return",
+              "request_id": "SA-REQ-W",
+              "committed": false
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "key": "load:SA-NE-1:SA-WC-N1",
+          "action": "load",
+          "at_min": 10,
+          "state": "pending"
+        },
+        {
+          "order": 2,
+          "key": "load:SA-SW-1:SA-WC-S1",
+          "action": "load",
+          "at_min": 20,
+          "state": "pending"
+        },
+        {
+          "order": 3,
+          "key": "sign:SA-NE-1:SA-WC-N1",
+          "action": "sign",
+          "at_min": 25,
+          "state": "pending"
+        },
+        {
+          "order": 4,
+          "key": "sign:SA-SW-1:SA-WC-S1",
+          "action": "sign",
+          "at_min": 40,
+          "state": "pending"
+        },
+        {
+          "order": 5,
+          "key": "pickup:SA-REQ-E",
+          "action": "pickup",
+          "at_min": 40,
+          "state": "pending"
+        },
+        {
+          "order": 6,
+          "key": "pickup:SA-REQ-W",
+          "action": "pickup",
+          "at_min": 50,
+          "state": "pending"
+        },
+        {
+          "order": 7,
+          "key": "handback:SA-REQ-E",
+          "action": "handback",
+          "at_min": 70,
+          "state": "pending"
+        },
+        {
+          "order": 8,
+          "key": "load:SA-EN-1:SA-WC-N1",
+          "action": "load",
+          "at_min": 75,
+          "state": "pending"
+        },
+        {
+          "order": 9,
+          "key": "handback:SA-REQ-W",
+          "action": "handback",
+          "at_min": 80,
+          "state": "pending"
+        },
+        {
+          "order": 10,
+          "key": "load:SA-WS-1:SA-WC-S1",
+          "action": "load",
+          "at_min": 82,
+          "state": "pending"
+        },
+        {
+          "order": 11,
+          "key": "sign:SA-EN-1:SA-WC-N1",
+          "action": "sign",
+          "at_min": 95,
+          "state": "pending"
+        },
+        {
+          "order": 12,
+          "key": "close:SA-WC-N1",
+          "action": "close_return",
+          "at_min": 95,
+          "state": "pending"
+        },
+        {
+          "order": 13,
+          "key": "sign:SA-WS-1:SA-WC-S1",
+          "action": "sign",
+          "at_min": 98,
+          "state": "pending"
+        },
+        {
+          "order": 14,
+          "key": "close:SA-WC-S1",
+          "action": "close_return",
+          "at_min": 98,
+          "state": "pending"
+        }
+      ]
+    },
+    "swap_counterfactual": {
+      "request": "SA-REQ-E @ east [40,70)",
+      "if_assigned_SA-WC-S1_lender_south_deadline_100": {
+        "earliest_return_chain": [
+          "SA-ES-1"
+        ],
+        "back_at_min": 115,
+        "deadline_min": 100,
+        "verdict": "late"
+      },
+      "if_assigned_SA-WC-N1_lender_north_deadline_150": {
+        "earliest_return_chain": [
+          "SA-EN-1"
+        ],
+        "back_at_min": 95,
+        "deadline_min": 150,
+        "verdict": "on_time"
+      },
+      "note": "the 60->75 east->south bus departs before the [40,70) use window ends and cannot carry a device held at east"
+    },
+    "executed_steps": 14,
+    "final_devices": {
+      "SA-WC-N1": {
+        "status": "returned",
+        "closed_at_min": 95
+      },
+      "SA-WC-S1": {
+        "status": "returned",
+        "closed_at_min": 98
+      }
+    },
+    "replay": {
+      "request_id": "a-01",
+      "handoff_id": "ho-0003"
+    }
+  },
+  "scenario_b": {
+    "plans": {
+      "v1": {
+        "id": "ep-0030",
+        "version": 2,
+        "created_at_min": 300,
+        "summary": {
+          "active_devices": 1,
+          "clock_min": 300,
+          "devices_total": 3,
+          "late_returns": 0,
+          "no_route_devices": 0,
+          "on_time_returns": 1,
+          "open_requests": 1,
+          "requests_total": 3,
+          "returned_devices": 2,
+          "search_complete": true,
+          "seat_assignments": 4,
+          "supported_requests": 3,
+          "trips_total": 15,
+          "withdrawn_requests": 0
+        },
+        "requests": [
+          {
+            "request_id": "SA-REQ-E",
+            "station_id": "east",
+            "window": [
+              40,
+              70
+            ],
+            "requirements": [
+              {
+                "category": "轮椅",
+                "count": 1
+              }
+            ],
+            "status": "handed_back",
+            "supported": true,
+            "reason": null,
+            "device_ids": [
+              "SA-WC-N1"
+            ],
+            "planned_pickup_min": 40,
+            "late_pickup": false,
+            "readiness": "handed_back"
+          },
+          {
+            "request_id": "SA-REQ-W",
+            "station_id": "west",
+            "window": [
+              50,
+              80
+            ],
+            "requirements": [
+              {
+                "category": "轮椅",
+                "count": 1
+              }
+            ],
+            "status": "handed_back",
+            "supported": true,
+            "reason": null,
+            "device_ids": [
+              "SA-WC-S1"
+            ],
+            "planned_pickup_min": 50,
+            "late_pickup": false,
+            "readiness": "handed_back"
+          },
+          {
+            "request_id": "LB-REQ1",
+            "station_id": "east",
+            "window": [
+              340,
+              380
+            ],
+            "requirements": [
+              {
+                "category": "轮椅",
+                "count": 1
+              }
+            ],
+            "status": "open",
+            "supported": true,
+            "reason": null,
+            "device_ids": [
+              "LB-WC1"
+            ],
+            "planned_pickup_min": 340,
+            "late_pickup": false,
+            "readiness": "planned"
+          }
+        ],
+        "devices": [
+          {
+            "device_id": "LB-WC1",
+            "category": "轮椅",
+            "lender_station_id": "north",
+            "deadline_min": 420,
+            "live_status": "at_lender",
+            "return_status": "on_time",
+            "planned_back_min": 410,
+            "deadline_slack": 10,
+            "checkpoint_overdue": false,
+            "route": [
+              {
+                "trip_id": "LB-NW-1",
+                "phase": "outbound",
+                "from": "north",
+                "to": "west",
+                "depart": 310,
+                "arrive": 320
+              },
+              {
+                "trip_id": "LB-WE-1",
+                "phase": "outbound",
+                "from": "west",
+                "to": "east",
+                "depart": 325,
+                "arrive": 335
+              },
+              {
+                "trip_id": "LB-EW-1",
+                "phase": "return",
+                "from": "east",
+                "to": "west",
+                "depart": 385,
+                "arrive": 395
+              },
+              {
+                "trip_id": "LB-WN-1",
+                "phase": "return",
+                "from": "west",
+                "to": "north",
+                "depart": 400,
+                "arrive": 410
+              }
+            ],
+            "notes": []
+          },
+          {
+            "device_id": "SA-WC-N1",
+            "category": "轮椅",
+            "lender_station_id": "north",
+            "deadline_min": 150,
+            "live_status": "returned",
+            "return_status": "returned",
+            "planned_back_min": 95,
+            "deadline_slack": 55,
+            "checkpoint_overdue": false,
+            "route": [],
+            "notes": []
+          },
+          {
+            "device_id": "SA-WC-S1",
+            "category": "轮椅",
+            "lender_station_id": "south",
+            "deadline_min": 100,
+            "live_status": "returned",
+            "return_status": "returned",
+            "planned_back_min": 98,
+            "deadline_slack": 2,
+            "checkpoint_overdue": false,
+            "route": [],
+            "notes": []
+          }
+        ],
+        "vehicle_manifests": [
+          {
+            "trip_id": "LB-NW-1",
+            "route": "north->west",
+            "schedule": [
+              310,
+              320
+            ],
+            "capacity": 1,
+            "used_seats": 1,
+            "items": [
+              {
+                "device_id": "LB-WC1",
+                "category": "轮椅",
+                "role": "outbound",
+                "request_id": "LB-REQ1",
+                "committed": false
+              }
+            ]
+          },
+          {
+            "trip_id": "LB-WE-1",
+            "route": "west->east",
+            "schedule": [
+              325,
+              335
+            ],
+            "capacity": 1,
+            "used_seats": 1,
+            "items": [
+              {
+                "device_id": "LB-WC1",
+                "category": "轮椅",
+                "role": "outbound",
+                "request_id": "LB-REQ1",
+                "committed": false
+              }
+            ]
+          },
+          {
+            "trip_id": "LB-EW-1",
+            "route": "east->west",
+            "schedule": [
+              385,
+              395
+            ],
+            "capacity": 1,
+            "used_seats": 1,
+            "items": [
+              {
+                "device_id": "LB-WC1",
+                "category": "轮椅",
+                "role": "return",
+                "request_id": "LB-REQ1",
+                "committed": false
+              }
+            ]
+          },
+          {
+            "trip_id": "LB-WN-1",
+            "route": "west->north",
+            "schedule": [
+              400,
+              410
+            ],
+            "capacity": 1,
+            "used_seats": 1,
+            "items": [
+              {
+                "device_id": "LB-WC1",
+                "category": "轮椅",
+                "role": "return",
+                "request_id": "LB-REQ1",
+                "committed": false
+              }
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "order": 1,
+            "key": "pickup:SA-REQ-E",
+            "action": "pickup",
+            "at_min": 40,
+            "state": "done"
+          },
+          {
+            "order": 2,
+            "key": "pickup:SA-REQ-W",
+            "action": "pickup",
+            "at_min": 50,
+            "state": "done"
+          },
+          {
+            "order": 3,
+            "key": "handback:SA-REQ-E",
+            "action": "handback",
+            "at_min": 70,
+            "state": "done"
+          },
+          {
+            "order": 4,
+            "key": "handback:SA-REQ-W",
+            "action": "handback",
+            "at_min": 80,
+            "state": "done"
+          },
+          {
+            "order": 5,
+            "key": "load:LB-NW-1:LB-WC1",
+            "action": "load",
+            "at_min": 310,
+            "state": "pending"
+          },
+          {
+            "order": 6,
+            "key": "sign:LB-NW-1:LB-WC1",
+            "action": "sign",
+            "at_min": 320,
+            "state": "pending"
+          },
+          {
+            "order": 7,
+            "key": "load:LB-WE-1:LB-WC1",
+            "action": "load",
+            "at_min": 325,
+            "state": "pending"
+          },
+          {
+            "order": 8,
+            "key": "sign:LB-WE-1:LB-WC1",
+            "action": "sign",
+            "at_min": 335,
+            "state": "pending"
+          },
+          {
+            "order": 9,
+            "key": "pickup:LB-REQ1",
+            "action": "pickup",
+            "at_min": 340,
+            "state": "pending"
+          },
+          {
+            "order": 10,
+            "key": "handback:LB-REQ1",
+            "action": "handback",
+            "at_min": 380,
+            "state": "pending"
+          },
+          {
+            "order": 11,
+            "key": "load:LB-EW-1:LB-WC1",
+            "action": "load",
+            "at_min": 385,
+            "state": "pending"
+          },
+          {
+            "order": 12,
+            "key": "sign:LB-EW-1:LB-WC1",
+            "action": "sign",
+            "at_min": 395,
+            "state": "pending"
+          },
+          {
+            "order": 13,
+            "key": "load:LB-WN-1:LB-WC1",
+            "action": "load",
+            "at_min": 400,
+            "state": "pending"
+          },
+          {
+            "order": 14,
+            "key": "sign:LB-WN-1:LB-WC1",
+            "action": "sign",
+            "at_min": 410,
+            "state": "pending"
+          },
+          {
+            "order": 15,
+            "key": "close:LB-WC1",
+            "action": "close_return",
+            "at_min": 410,
+            "state": "pending"
+          }
+        ]
+      },
+      "v2": {
+        "id": "ep-0033",
+        "version": 3,
+        "created_at_min": 328,
+        "summary": {
+          "active_devices": 1,
+          "clock_min": 328,
+          "devices_total": 3,
+          "late_returns": 0,
+          "no_route_devices": 0,
+          "on_time_returns": 1,
+          "open_requests": 1,
+          "requests_total": 3,
+          "returned_devices": 2,
+          "search_complete": true,
+          "seat_assignments": 4,
+          "supported_requests": 3,
+          "trips_total": 15,
+          "withdrawn_requests": 0
+        },
+        "requests": [
+          {
+            "request_id": "SA-REQ-E",
+            "station_id": "east",
+            "window": [
+              40,
+              70
+            ],
+            "requirements": [
+              {
+                "category": "轮椅",
+                "count": 1
+              }
+            ],
+            "status": "handed_back",
+            "supported": true,
+            "reason": null,
+            "device_ids": [
+              "SA-WC-N1"
+            ],
+            "planned_pickup_min": 40,
+            "late_pickup": false,
+            "readiness": "handed_back"
+          },
+          {
+            "request_id": "SA-REQ-W",
+            "station_id": "west",
+            "window": [
+              50,
+              80
+            ],
+            "requirements": [
+              {
+                "category": "轮椅",
+                "count": 1
+              }
+            ],
+            "status": "handed_back",
+            "supported": true,
+            "reason": null,
+            "device_ids": [
+              "SA-WC-S1"
+            ],
+            "planned_pickup_min": 50,
+            "late_pickup": false,
+            "readiness": "handed_back"
+          },
+          {
+            "request_id": "LB-REQ1",
+            "station_id": "east",
+            "window": [
+              340,
+              380
+            ],
+            "requirements": [
+              {
+                "category": "轮椅",
+                "count": 1
+              }
+            ],
+            "status": "open",
+            "supported": true,
+            "reason": null,
+            "device_ids": [
+              "LB-WC1"
+            ],
+            "planned_pickup_min": 360,
+            "late_pickup": true,
+            "readiness": "inbound"
+          }
+        ],
+        "devices": [
+          {
+            "device_id": "LB-WC1",
+            "category": "轮椅",
+            "lender_station_id": "north",
+            "deadline_min": 420,
+            "live_status": "in_transit",
+            "return_status": "on_time",
+            "planned_back_min": 410,
+            "deadline_slack": 10,
+            "checkpoint_overdue": true,
+            "route": [
+              {
+                "trip_id": "LB-WE-2",
+                "phase": "outbound",
+                "from": "west",
+                "to": "east",
+                "depart": 350,
+                "arrive": 360
+              },
+              {
+                "trip_id": "LB-EW-1",
+                "phase": "return",
+                "from": "east",
+                "to": "west",
+                "depart": 385,
+                "arrive": 395
+              },
+              {
+                "trip_id": "LB-WN-1",
+                "phase": "return",
+                "from": "west",
+                "to": "north",
+                "depart": 400,
+                "arrive": 410
+              }
+            ],
+            "notes": [
+              "arrival_reached_unsigned_exits_allocatable_pool"
+            ]
+          },
+          {
+            "device_id": "SA-WC-N1",
+            "category": "轮椅",
+            "lender_station_id": "north",
+            "deadline_min": 150,
+            "live_status": "returned",
+            "return_status": "returned",
+            "planned_back_min": 95,
+            "deadline_slack": 55,
+            "checkpoint_overdue": false,
+            "route": [],
+            "notes": []
+          },
+          {
+            "device_id": "SA-WC-S1",
+            "category": "轮椅",
+            "lender_station_id": "south",
+            "deadline_min": 100,
+            "live_status": "returned",
+            "return_status": "returned",
+            "planned_back_min": 98,
+            "deadline_slack": 2,
+            "checkpoint_overdue": false,
+            "route": [],
+            "notes": []
+          }
+        ],
+        "vehicle_manifests": [
+          {
+            "trip_id": "LB-NW-1",
+            "route": "north->west",
+            "schedule": [
+              310,
+              320
+            ],
+            "capacity": 1,
+            "used_seats": 1,
+            "items": [
+              {
+                "device_id": "LB-WC1",
+                "category": "轮椅",
+                "role": "outbound",
+                "request_id": "LB-REQ1",
+                "committed": true
+              }
+            ]
+          },
+          {
+            "trip_id": "LB-WE-2",
+            "route": "west->east",
+            "schedule": [
+              350,
+              360
+            ],
+            "capacity": 1,
+            "used_seats": 1,
+            "items": [
+              {
+                "device_id": "LB-WC1",
+                "category": "轮椅",
+                "role": "outbound",
+                "request_id": "LB-REQ1",
+                "committed": false
+              }
+            ]
+          },
+          {
+            "trip_id": "LB-EW-1",
+            "route": "east->west",
+            "schedule": [
+              385,
+              395
+            ],
+            "capacity": 1,
+            "used_seats": 1,
+            "items": [
+              {
+                "device_id": "LB-WC1",
+                "category": "轮椅",
+                "role": "return",
+                "request_id": "LB-REQ1",
+                "committed": false
+              }
+            ]
+          },
+          {
+            "trip_id": "LB-WN-1",
+            "route": "west->north",
+            "schedule": [
+              400,
+              410
+            ],
+            "capacity": 1,
+            "used_seats": 1,
+            "items": [
+              {
+                "device_id": "LB-WC1",
+                "category": "轮椅",
+                "role": "return",
+                "request_id": "LB-REQ1",
+                "committed": false
+              }
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "order": 1,
+            "key": "pickup:SA-REQ-E",
+            "action": "pickup",
+            "at_min": 40,
+            "state": "done"
+          },
+          {
+            "order": 2,
+            "key": "pickup:SA-REQ-W",
+            "action": "pickup",
+            "at_min": 50,
+            "state": "done"
+          },
+          {
+            "order": 3,
+            "key": "handback:SA-REQ-E",
+            "action": "handback",
+            "at_min": 70,
+            "state": "done"
+          },
+          {
+            "order": 4,
+            "key": "handback:SA-REQ-W",
+            "action": "handback",
+            "at_min": 80,
+            "state": "done"
+          },
+          {
+            "order": 5,
+            "key": "load:LB-NW-1:LB-WC1",
+            "action": "load",
+            "at_min": 310,
+            "state": "done"
+          },
+          {
+            "order": 6,
+            "key": "sign:LB-NW-1:LB-WC1",
+            "action": "sign",
+            "at_min": 320,
+            "state": "overdue"
+          },
+          {
+            "order": 7,
+            "key": "load:LB-WE-2:LB-WC1",
+            "action": "load",
+            "at_min": 350,
+            "state": "pending"
+          },
+          {
+            "order": 8,
+            "key": "sign:LB-WE-2:LB-WC1",
+            "action": "sign",
+            "at_min": 360,
+            "state": "pending"
+          },
+          {
+            "order": 9,
+            "key": "pickup:LB-REQ1",
+            "action": "pickup",
+            "at_min": 360,
+            "state": "pending"
+          },
+          {
+            "order": 10,
+            "key": "handback:LB-REQ1",
+            "action": "handback",
+            "at_min": 380,
+            "state": "pending"
+          },
+          {
+            "order": 11,
+            "key": "load:LB-EW-1:LB-WC1",
+            "action": "load",
+            "at_min": 385,
+            "state": "pending"
+          },
+          {
+            "order": 12,
+            "key": "sign:LB-EW-1:LB-WC1",
+            "action": "sign",
+            "at_min": 395,
+            "state": "pending"
+          },
+          {
+            "order": 13,
+            "key": "load:LB-WN-1:LB-WC1",
+            "action": "load",
+            "at_min": 400,
+            "state": "pending"
+          },
+          {
+            "order": 14,
+            "key": "sign:LB-WN-1:LB-WC1",
+            "action": "sign",
+            "at_min": 410,
+            "state": "pending"
+          },
+          {
+            "order": 15,
+            "key": "close:LB-WC1",
+            "action": "close_return",
+            "at_min": 410,
+            "state": "pending"
+          }
+        ]
+      },
+      "v3": {
+        "id": "ep-0044",
+        "version": 4,
+        "created_at_min": 390,
+        "summary": {
+          "active_devices": 1,
+          "clock_min": 390,
+          "devices_total": 3,
+          "late_returns": 1,
+          "no_route_devices": 0,
+          "on_time_returns": 0,
+          "open_requests": 0,
+          "requests_total": 3,
+          "returned_devices": 2,
+          "search_complete": true,
+          "seat_assignments": 2,
+          "supported_requests": 3,
+          "trips_total": 15,
+          "withdrawn_requests": 0
+        },
+        "requests": [
+          {
+            "request_id": "SA-REQ-E",
+            "station_id": "east",
+            "window": [
+              40,
+              70
+            ],
+            "requirements": [
+              {
+                "category": "轮椅",
+                "count": 1
+              }
+            ],
+            "status": "handed_back",
+            "supported": true,
+            "reason": null,
+            "device_ids": [
+              "SA-WC-N1"
+            ],
+            "planned_pickup_min": 40,
+            "late_pickup": false,
+            "readiness": "handed_back"
+          },
+          {
+            "request_id": "SA-REQ-W",
+            "station_id": "west",
+            "window": [
+              50,
+              80
+            ],
+            "requirements": [
+              {
+                "category": "轮椅",
+                "count": 1
+              }
+            ],
+            "status": "handed_back",
+            "supported": true,
+            "reason": null,
+            "device_ids": [
+              "SA-WC-S1"
+            ],
+            "planned_pickup_min": 50,
+            "late_pickup": false,
+            "readiness": "handed_back"
+          },
+          {
+            "request_id": "LB-REQ1",
+            "station_id": "east",
+            "window": [
+              340,
+              380
+            ],
+            "requirements": [
+              {
+                "category": "轮椅",
+                "count": 1
+              }
+            ],
+            "status": "handed_back",
+            "supported": true,
+            "reason": null,
+            "device_ids": [
+              "LB-WC1"
+            ],
+            "planned_pickup_min": 360,
+            "late_pickup": true,
+            "readiness": "handed_back"
+          }
+        ],
+        "devices": [
+          {
+            "device_id": "LB-WC1",
+            "category": "轮椅",
+            "lender_station_id": "north",
+            "deadline_min": 420,
+            "live_status": "at_station",
+            "return_status": "late",
+            "planned_back_min": 425,
+            "deadline_slack": -5,
+            "checkpoint_overdue": false,
+            "route": [
+              {
+                "trip_id": "LB-EW-2",
+                "phase": "return",
+                "from": "east",
+                "to": "west",
+                "depart": 400,
+                "arrive": 410
+              },
+              {
+                "trip_id": "LB-WN-2",
+                "phase": "return",
+                "from": "west",
+                "to": "north",
+                "depart": 415,
+                "arrive": 425
+              }
+            ],
+            "notes": [
+              "only_late_chain_available"
+            ]
+          },
+          {
+            "device_id": "SA-WC-N1",
+            "category": "轮椅",
+            "lender_station_id": "north",
+            "deadline_min": 150,
+            "live_status": "returned",
+            "return_status": "returned",
+            "planned_back_min": 95,
+            "deadline_slack": 55,
+            "checkpoint_overdue": false,
+            "route": [],
+            "notes": []
+          },
+          {
+            "device_id": "SA-WC-S1",
+            "category": "轮椅",
+            "lender_station_id": "south",
+            "deadline_min": 100,
+            "live_status": "returned",
+            "return_status": "returned",
+            "planned_back_min": 98,
+            "deadline_slack": 2,
+            "checkpoint_overdue": false,
+            "route": [],
+            "notes": []
+          }
+        ],
+        "vehicle_manifests": [
+          {
+            "trip_id": "LB-EW-2",
+            "route": "east->west",
+            "schedule": [
+              400,
+              410
+            ],
+            "capacity": 1,
+            "used_seats": 1,
+            "items": [
+              {
+                "device_id": "LB-WC1",
+                "category": "轮椅",
+                "role": "return",
+                "request_id": "LB-REQ1",
+                "committed": false
+              }
+            ]
+          },
+          {
+            "trip_id": "LB-WN-2",
+            "route": "west->north",
+            "schedule": [
+              415,
+              425
+            ],
+            "capacity": 1,
+            "used_seats": 1,
+            "items": [
+              {
+                "device_id": "LB-WC1",
+                "category": "轮椅",
+                "role": "return",
+                "request_id": "LB-REQ1",
+                "committed": false
+              }
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "order": 1,
+            "key": "pickup:SA-REQ-E",
+            "action": "pickup",
+            "at_min": 40,
+            "state": "done"
+          },
+          {
+            "order": 2,
+            "key": "pickup:SA-REQ-W",
+            "action": "pickup",
+            "at_min": 50,
+            "state": "done"
+          },
+          {
+            "order": 3,
+            "key": "handback:SA-REQ-E",
+            "action": "handback",
+            "at_min": 70,
+            "state": "done"
+          },
+          {
+            "order": 4,
+            "key": "handback:SA-REQ-W",
+            "action": "handback",
+            "at_min": 80,
+            "state": "done"
+          },
+          {
+            "order": 5,
+            "key": "pickup:LB-REQ1",
+            "action": "pickup",
+            "at_min": 360,
+            "state": "done"
+          },
+          {
+            "order": 6,
+            "key": "handback:LB-REQ1",
+            "action": "handback",
+            "at_min": 380,
+            "state": "done"
+          },
+          {
+            "order": 7,
+            "key": "load:LB-EW-2:LB-WC1",
+            "action": "load",
+            "at_min": 400,
+            "state": "pending"
+          },
+          {
+            "order": 8,
+            "key": "sign:LB-EW-2:LB-WC1",
+            "action": "sign",
+            "at_min": 410,
+            "state": "pending"
+          },
+          {
+            "order": 9,
+            "key": "load:LB-WN-2:LB-WC1",
+            "action": "load",
+            "at_min": 415,
+            "state": "pending"
+          },
+          {
+            "order": 10,
+            "key": "sign:LB-WN-2:LB-WC1",
+            "action": "sign",
+            "at_min": 425,
+            "state": "pending"
+          },
+          {
+            "order": 11,
+            "key": "close:LB-WC1",
+            "action": "close_return",
+            "at_min": 425,
+            "state": "pending"
+          }
+        ]
+      }
+    },
+    "late_sign": {
+      "at_min": 330,
+      "late_minutes": 10,
+      "planned_arrive_min": 320,
+      "station_id": "west"
+    },
+    "blocked_pickup_error": {
+      "code": "pickup_not_ready",
+      "message": "the whole set for request LB-REQ1 cannot be picked up at minute 340: LB-WC1 not signed in at east (now west/outbound_transfer)"
+    },
+    "stale_rejection": {
+      "code": "plan_superseded",
+      "message": "manifest ep-0030 was superseded by ep-0033 and no longer schedules load for device LB-WC1 on shuttle LB-WE-1; fetch the current manifest"
+    },
+    "pickup_detail": {
+      "at_min": 360,
+      "late_minutes": 20,
+      "planned_start_min": 340
+    },
+    "handback_detail": {
+      "at_min": 390,
+      "late_minutes": 10,
+      "planned_end_min": 380
+    },
+    "close": {
+      "on_time": false,
+      "closed_at_min": 425
+    }
+  },
+  "restart": {
+    "plan_count": 4,
+    "latest_plan_id": "ep-0044",
+    "handoff_count": 25,
+    "clock_min": 425
+  },
+  "all_checks_passed": true
+}
