@@ -1,0 +1,1009 @@
+{
+  "journal_path": "/tmp/tmpbovwbozq/finance-journal.jsonl",
+  "rule": {
+    "id": "subsidy-experience-1",
+    "money_unit": "cent",
+    "periods": [
+      {
+        "budget_cents": 2000,
+        "end_min": 100,
+        "id": "p1",
+        "start_min": 0
+      },
+      {
+        "budget_cents": 900,
+        "end_min": 200,
+        "id": "p2",
+        "start_min": 100
+      },
+      {
+        "budget_cents": 0,
+        "end_min": 300,
+        "id": "p3",
+        "start_min": 200
+      }
+    ],
+    "stations": [
+      {
+        "station_id": "east",
+        "subsidy_cents": 400,
+        "venue_id": "venue-east",
+        "venue_name": "East Gym venue"
+      },
+      {
+        "station_id": "north",
+        "subsidy_cents": 500,
+        "venue_id": "venue-north",
+        "venue_name": "North Hall venue"
+      },
+      {
+        "station_id": "south",
+        "subsidy_cents": 300,
+        "venue_id": "venue-south",
+        "venue_name": "South Court venue"
+      },
+      {
+        "station_id": "west",
+        "subsidy_cents": 600,
+        "venue_id": "venue-west",
+        "venue_name": "West Studio venue"
+      }
+    ],
+    "title": "Experience event venue subsidies"
+  },
+  "first_settlement": {
+    "id": "stle-0017",
+    "cutoff_min": 200,
+    "periods": [
+      {
+        "budget_cents": 2000,
+        "budget_remaining_cents": 900,
+        "budget_spent_cents": 1100,
+        "eligible_cards": 2,
+        "end_min": 100,
+        "paid_cards": 2,
+        "period_id": "p1",
+        "skipped_cards": 0,
+        "start_min": 0
+      },
+      {
+        "budget_cents": 900,
+        "budget_remaining_cents": 500,
+        "budget_spent_cents": 400,
+        "eligible_cards": 1,
+        "end_min": 200,
+        "paid_cards": 1,
+        "period_id": "p2",
+        "skipped_cards": 0,
+        "start_min": 100
+      }
+    ],
+    "entries": [
+      {
+        "card_id": "cd-0001",
+        "participant_id": "alice",
+        "result_id": "re-0004",
+        "revision": 0,
+        "visit_id": "vi-0002",
+        "station_id": "north",
+        "venue_id": "venue-north",
+        "period_id": "p1",
+        "actual_start_min": 22,
+        "subsidy_cents": 500,
+        "paid_from_budget": true,
+        "skipped_reason": null
+      },
+      {
+        "card_id": "cd-0005",
+        "participant_id": "bob",
+        "result_id": "re-0008",
+        "revision": 0,
+        "visit_id": "vi-0006",
+        "station_id": "west",
+        "venue_id": "venue-west",
+        "period_id": "p1",
+        "actual_start_min": 30,
+        "subsidy_cents": 600,
+        "paid_from_budget": true,
+        "skipped_reason": null
+      },
+      {
+        "card_id": "cd-0009",
+        "participant_id": "carol",
+        "result_id": "re-0012",
+        "revision": 0,
+        "visit_id": "vi-0010",
+        "station_id": "east",
+        "venue_id": "venue-east",
+        "period_id": "p2",
+        "actual_start_min": 110,
+        "subsidy_cents": 400,
+        "paid_from_budget": true,
+        "skipped_reason": null
+      }
+    ],
+    "venues": [
+      {
+        "accrued_subsidy_cents": 400,
+        "balance_cents": 400,
+        "deduction_cents": 0,
+        "delta_cents": 400,
+        "new_payment_cents": 400,
+        "new_payment_id": "pm-0014",
+        "occupied_cents": 0,
+        "paid_cents": 0,
+        "pending_receipt_cents": 0,
+        "previous_accrued_cents": 0,
+        "returned_cents": 0,
+        "venue_id": "venue-east",
+        "venue_name": "East Gym venue"
+      },
+      {
+        "accrued_subsidy_cents": 500,
+        "balance_cents": 500,
+        "deduction_cents": 0,
+        "delta_cents": 500,
+        "new_payment_cents": 500,
+        "new_payment_id": "pm-0015",
+        "occupied_cents": 0,
+        "paid_cents": 0,
+        "pending_receipt_cents": 0,
+        "previous_accrued_cents": 0,
+        "returned_cents": 0,
+        "venue_id": "venue-north",
+        "venue_name": "North Hall venue"
+      },
+      {
+        "accrued_subsidy_cents": 600,
+        "balance_cents": 600,
+        "deduction_cents": 0,
+        "delta_cents": 600,
+        "new_payment_cents": 600,
+        "new_payment_id": "pm-0016",
+        "occupied_cents": 0,
+        "paid_cents": 0,
+        "pending_receipt_cents": 0,
+        "previous_accrued_cents": 0,
+        "returned_cents": 0,
+        "venue_id": "venue-west",
+        "venue_name": "West Studio venue"
+      }
+    ],
+    "changes": [
+      {
+        "after": {
+          "actual_end_min": 40,
+          "actual_start_min": 22,
+          "card_id": "cd-0001",
+          "paid_from_budget": true,
+          "participant_id": "alice",
+          "period_id": "p1",
+          "result_id": "re-0004",
+          "result_revision": 0,
+          "result_seq": 23,
+          "revisions": [],
+          "score": 70,
+          "skipped_reason": null,
+          "station_id": "north",
+          "subsidy_cents": 500,
+          "venue_id": "venue-north",
+          "venue_name": "North Hall venue",
+          "visit_id": "vi-0002",
+          "visit_source": "online"
+        },
+        "before": null,
+        "card_id": "cd-0001",
+        "change": "added"
+      },
+      {
+        "after": {
+          "actual_end_min": 50,
+          "actual_start_min": 30,
+          "card_id": "cd-0005",
+          "paid_from_budget": true,
+          "participant_id": "bob",
+          "period_id": "p1",
+          "result_id": "re-0008",
+          "result_revision": 0,
+          "result_seq": 34,
+          "revisions": [],
+          "score": 75,
+          "skipped_reason": null,
+          "station_id": "west",
+          "subsidy_cents": 600,
+          "venue_id": "venue-west",
+          "venue_name": "West Studio venue",
+          "visit_id": "vi-0006",
+          "visit_source": "online"
+        },
+        "before": null,
+        "card_id": "cd-0005",
+        "change": "added"
+      },
+      {
+        "after": {
+          "actual_end_min": 130,
+          "actual_start_min": 110,
+          "card_id": "cd-0009",
+          "paid_from_budget": true,
+          "participant_id": "carol",
+          "period_id": "p2",
+          "result_id": "re-0012",
+          "result_revision": 0,
+          "result_seq": 45,
+          "revisions": [],
+          "score": 65,
+          "skipped_reason": null,
+          "station_id": "east",
+          "subsidy_cents": 400,
+          "venue_id": "venue-east",
+          "venue_name": "East Gym venue",
+          "visit_id": "vi-0010",
+          "visit_source": "online"
+        },
+        "before": null,
+        "card_id": "cd-0009",
+        "change": "added"
+      }
+    ],
+    "payment_ids": [
+      "pm-0014",
+      "pm-0015",
+      "pm-0016"
+    ],
+    "replayed": false,
+    "new_payments": [
+      {
+        "id": "pm-0014",
+        "venue_id": "venue-east",
+        "amount_cents": 400,
+        "status": "pending_receipt"
+      },
+      {
+        "id": "pm-0015",
+        "venue_id": "venue-north",
+        "amount_cents": 500,
+        "status": "pending_receipt"
+      },
+      {
+        "id": "pm-0016",
+        "venue_id": "venue-west",
+        "amount_cents": 600,
+        "status": "pending_receipt"
+      }
+    ]
+  },
+  "receipts": {
+    "north_paid": {
+      "amount_cents": 500,
+      "created_cutoff_min": 200,
+      "id": "pm-0015",
+      "money_unit": "cent",
+      "receipt": {
+        "action": "paid",
+        "note": "bank transfer confirmed",
+        "request_id": "receipt-north-1"
+      },
+      "request_id": "settle-1",
+      "settlement_id": "stle-0017",
+      "status": "paid",
+      "venue_id": "venue-north",
+      "venue_name": "North Hall venue"
+    },
+    "east_returned": {
+      "amount_cents": 400,
+      "created_cutoff_min": 200,
+      "id": "pm-0014",
+      "money_unit": "cent",
+      "receipt": {
+        "action": "returned",
+        "note": "venue bank details were wrong",
+        "request_id": "receipt-east-1"
+      },
+      "request_id": "settle-1",
+      "settlement_id": "stle-0017",
+      "status": "returned",
+      "venue_id": "venue-east",
+      "venue_name": "East Gym venue"
+    }
+  },
+  "offline_report": {
+    "accepted": 1,
+    "outcomes": [
+      {
+        "client_ref": "late-kiosk-erin",
+        "replayed": false,
+        "report": {
+          "card_id": "cd-0023",
+          "challenge_id": "speed",
+          "client_ref": "late-kiosk-erin",
+          "config_list": [],
+          "detail": {
+            "granted_config": [],
+            "granted_seq": "rs-0025",
+            "granted_variant": "speed-b",
+            "granted_window": [
+              150,
+              170
+            ],
+            "visit_id": "vi-0024"
+          },
+          "end_min": 170,
+          "id": "late-kiosk-erin",
+          "participant_id": "erin",
+          "reason": "",
+          "result_id": "re-0027",
+          "score": 81,
+          "segment": "hall",
+          "start_min": 150,
+          "station_closed_after_authorization": false,
+          "station_id": "east",
+          "status": "accepted",
+          "variant": "speed-b",
+          "visit_id": "vi-0026"
+        },
+        "status": "accepted"
+      }
+    ],
+    "rejected": 0
+  },
+  "second_settlement": {
+    "id": "stle-0032",
+    "cutoff_min": 200,
+    "periods": [
+      {
+        "budget_cents": 2000,
+        "budget_remaining_cents": 800,
+        "budget_spent_cents": 1200,
+        "eligible_cards": 2,
+        "end_min": 100,
+        "paid_cards": 2,
+        "period_id": "p1",
+        "skipped_cards": 0,
+        "start_min": 0
+      },
+      {
+        "budget_cents": 900,
+        "budget_remaining_cents": 100,
+        "budget_spent_cents": 800,
+        "eligible_cards": 2,
+        "end_min": 200,
+        "paid_cards": 2,
+        "period_id": "p2",
+        "skipped_cards": 0,
+        "start_min": 100
+      }
+    ],
+    "entries": [
+      {
+        "card_id": "cd-0005",
+        "participant_id": "bob",
+        "result_id": "re-0008",
+        "revision": 0,
+        "visit_id": "vi-0006",
+        "station_id": "west",
+        "venue_id": "venue-west",
+        "period_id": "p1",
+        "actual_start_min": 30,
+        "subsidy_cents": 600,
+        "paid_from_budget": true,
+        "skipped_reason": null
+      },
+      {
+        "card_id": "cd-0001",
+        "participant_id": "alice",
+        "result_id": "re-0022",
+        "revision": 0,
+        "visit_id": "vi-0020",
+        "station_id": "west",
+        "venue_id": "venue-west",
+        "period_id": "p1",
+        "actual_start_min": 40,
+        "subsidy_cents": 600,
+        "paid_from_budget": true,
+        "skipped_reason": null
+      },
+      {
+        "card_id": "cd-0009",
+        "participant_id": "carol",
+        "result_id": "re-0012",
+        "revision": 0,
+        "visit_id": "vi-0010",
+        "station_id": "east",
+        "venue_id": "venue-east",
+        "period_id": "p2",
+        "actual_start_min": 110,
+        "subsidy_cents": 400,
+        "paid_from_budget": true,
+        "skipped_reason": null
+      },
+      {
+        "card_id": "cd-0023",
+        "participant_id": "erin",
+        "result_id": "re-0027",
+        "revision": 0,
+        "visit_id": "vi-0026",
+        "station_id": "east",
+        "venue_id": "venue-east",
+        "period_id": "p2",
+        "actual_start_min": 150,
+        "subsidy_cents": 400,
+        "paid_from_budget": true,
+        "skipped_reason": null
+      }
+    ],
+    "venues": [
+      {
+        "accrued_subsidy_cents": 800,
+        "balance_cents": 800,
+        "deduction_cents": 0,
+        "delta_cents": 400,
+        "new_payment_cents": 800,
+        "new_payment_id": "pm-0030",
+        "occupied_cents": 0,
+        "paid_cents": 0,
+        "pending_receipt_cents": 0,
+        "previous_accrued_cents": 400,
+        "returned_cents": 400,
+        "venue_id": "venue-east",
+        "venue_name": "East Gym venue"
+      },
+      {
+        "accrued_subsidy_cents": 0,
+        "balance_cents": -500,
+        "deduction_cents": 500,
+        "delta_cents": -500,
+        "new_payment_cents": 0,
+        "new_payment_id": null,
+        "occupied_cents": 500,
+        "paid_cents": 500,
+        "pending_receipt_cents": 0,
+        "previous_accrued_cents": 500,
+        "returned_cents": 0,
+        "venue_id": "venue-north",
+        "venue_name": "North Hall venue"
+      },
+      {
+        "accrued_subsidy_cents": 1200,
+        "balance_cents": 600,
+        "deduction_cents": 0,
+        "delta_cents": 600,
+        "new_payment_cents": 600,
+        "new_payment_id": "pm-0031",
+        "occupied_cents": 600,
+        "paid_cents": 0,
+        "pending_receipt_cents": 600,
+        "previous_accrued_cents": 600,
+        "returned_cents": 0,
+        "venue_id": "venue-west",
+        "venue_name": "West Studio venue"
+      }
+    ],
+    "changes": [
+      {
+        "after": {
+          "actual_end_min": 60,
+          "actual_start_min": 40,
+          "card_id": "cd-0001",
+          "paid_from_budget": true,
+          "participant_id": "alice",
+          "period_id": "p1",
+          "result_id": "re-0022",
+          "result_revision": 0,
+          "result_seq": 65,
+          "revisions": [],
+          "score": 90,
+          "skipped_reason": null,
+          "station_id": "west",
+          "subsidy_cents": 600,
+          "venue_id": "venue-west",
+          "venue_name": "West Studio venue",
+          "visit_id": "vi-0020",
+          "visit_source": "online"
+        },
+        "before": {
+          "actual_end_min": 40,
+          "actual_start_min": 22,
+          "card_id": "cd-0001",
+          "paid_from_budget": true,
+          "participant_id": "alice",
+          "period_id": "p1",
+          "result_id": "re-0004",
+          "result_revision": 0,
+          "result_seq": 23,
+          "revisions": [],
+          "score": 70,
+          "skipped_reason": null,
+          "station_id": "north",
+          "subsidy_cents": 500,
+          "venue_id": "venue-north",
+          "venue_name": "North Hall venue",
+          "visit_id": "vi-0002",
+          "visit_source": "online"
+        },
+        "card_id": "cd-0001",
+        "change": "venue_changed"
+      },
+      {
+        "after": {
+          "actual_end_min": 170,
+          "actual_start_min": 150,
+          "card_id": "cd-0023",
+          "paid_from_budget": true,
+          "participant_id": "erin",
+          "period_id": "p2",
+          "result_id": "re-0027",
+          "result_revision": 0,
+          "result_seq": 75,
+          "revisions": [],
+          "score": 81,
+          "skipped_reason": null,
+          "station_id": "east",
+          "subsidy_cents": 400,
+          "venue_id": "venue-east",
+          "venue_name": "East Gym venue",
+          "visit_id": "vi-0026",
+          "visit_source": "offline"
+        },
+        "before": null,
+        "card_id": "cd-0023",
+        "change": "added"
+      }
+    ],
+    "payment_ids": [
+      "pm-0030",
+      "pm-0031"
+    ],
+    "replayed": false,
+    "new_payments": [
+      {
+        "id": "pm-0030",
+        "venue_id": "venue-east",
+        "amount_cents": 800,
+        "status": "pending_receipt"
+      },
+      {
+        "id": "pm-0031",
+        "venue_id": "venue-west",
+        "amount_cents": 600,
+        "status": "pending_receipt"
+      }
+    ]
+  },
+  "old_order_lookup": {
+    "settlement_id": "stle-0017",
+    "alice_then": {
+      "venue_id": "venue-north",
+      "station_id": "north",
+      "result_id": "re-0004",
+      "period_id": "p1",
+      "actual_start_min": 22,
+      "subsidy_cents": 500
+    }
+  },
+  "idempotency": {
+    "settlement_replay_returns": "stle-0032",
+    "changed_params_rejected": "request_id_reused",
+    "new_request_on_terminal_payment": "payment_terminal",
+    "receipt_param_drift_rejected": "request_id_reused",
+    "receipt_replay_status": "paid"
+  },
+  "third_settlement": {
+    "id": "stle-0038",
+    "cutoff_min": 300,
+    "periods": [
+      {
+        "budget_cents": 2000,
+        "budget_remaining_cents": 800,
+        "budget_spent_cents": 1200,
+        "eligible_cards": 2,
+        "end_min": 100,
+        "paid_cards": 2,
+        "period_id": "p1",
+        "skipped_cards": 0,
+        "start_min": 0
+      },
+      {
+        "budget_cents": 900,
+        "budget_remaining_cents": 100,
+        "budget_spent_cents": 800,
+        "eligible_cards": 2,
+        "end_min": 200,
+        "paid_cards": 2,
+        "period_id": "p2",
+        "skipped_cards": 0,
+        "start_min": 100
+      },
+      {
+        "budget_cents": 0,
+        "budget_remaining_cents": 0,
+        "budget_spent_cents": 0,
+        "eligible_cards": 1,
+        "end_min": 300,
+        "paid_cards": 0,
+        "period_id": "p3",
+        "skipped_cards": 1,
+        "start_min": 200
+      }
+    ],
+    "entries": [
+      {
+        "card_id": "cd-0005",
+        "participant_id": "bob",
+        "result_id": "re-0008",
+        "revision": 0,
+        "visit_id": "vi-0006",
+        "station_id": "west",
+        "venue_id": "venue-west",
+        "period_id": "p1",
+        "actual_start_min": 30,
+        "subsidy_cents": 600,
+        "paid_from_budget": true,
+        "skipped_reason": null
+      },
+      {
+        "card_id": "cd-0001",
+        "participant_id": "alice",
+        "result_id": "re-0022",
+        "revision": 0,
+        "visit_id": "vi-0020",
+        "station_id": "west",
+        "venue_id": "venue-west",
+        "period_id": "p1",
+        "actual_start_min": 40,
+        "subsidy_cents": 600,
+        "paid_from_budget": true,
+        "skipped_reason": null
+      },
+      {
+        "card_id": "cd-0009",
+        "participant_id": "carol",
+        "result_id": "re-0012",
+        "revision": 0,
+        "visit_id": "vi-0010",
+        "station_id": "east",
+        "venue_id": "venue-east",
+        "period_id": "p2",
+        "actual_start_min": 110,
+        "subsidy_cents": 400,
+        "paid_from_budget": true,
+        "skipped_reason": null
+      },
+      {
+        "card_id": "cd-0023",
+        "participant_id": "erin",
+        "result_id": "re-0027",
+        "revision": 0,
+        "visit_id": "vi-0026",
+        "station_id": "east",
+        "venue_id": "venue-east",
+        "period_id": "p2",
+        "actual_start_min": 150,
+        "subsidy_cents": 400,
+        "paid_from_budget": true,
+        "skipped_reason": null
+      },
+      {
+        "card_id": "cd-0033",
+        "participant_id": "frank",
+        "result_id": "re-0036",
+        "revision": 0,
+        "visit_id": "vi-0034",
+        "station_id": "north",
+        "venue_id": "venue-north",
+        "period_id": "p3",
+        "actual_start_min": 210,
+        "subsidy_cents": 500,
+        "paid_from_budget": false,
+        "skipped_reason": "insufficient_period_budget"
+      }
+    ],
+    "venues": [
+      {
+        "accrued_subsidy_cents": 800,
+        "balance_cents": 0,
+        "deduction_cents": 0,
+        "delta_cents": 0,
+        "new_payment_cents": 0,
+        "new_payment_id": null,
+        "occupied_cents": 800,
+        "paid_cents": 0,
+        "pending_receipt_cents": 800,
+        "previous_accrued_cents": 800,
+        "returned_cents": 400,
+        "venue_id": "venue-east",
+        "venue_name": "East Gym venue"
+      },
+      {
+        "accrued_subsidy_cents": 0,
+        "balance_cents": -500,
+        "deduction_cents": 500,
+        "delta_cents": 0,
+        "new_payment_cents": 0,
+        "new_payment_id": null,
+        "occupied_cents": 500,
+        "paid_cents": 500,
+        "pending_receipt_cents": 0,
+        "previous_accrued_cents": 0,
+        "returned_cents": 0,
+        "venue_id": "venue-north",
+        "venue_name": "North Hall venue"
+      },
+      {
+        "accrued_subsidy_cents": 1200,
+        "balance_cents": 0,
+        "deduction_cents": 0,
+        "delta_cents": 0,
+        "new_payment_cents": 0,
+        "new_payment_id": null,
+        "occupied_cents": 1200,
+        "paid_cents": 0,
+        "pending_receipt_cents": 1200,
+        "previous_accrued_cents": 1200,
+        "returned_cents": 0,
+        "venue_id": "venue-west",
+        "venue_name": "West Studio venue"
+      }
+    ],
+    "changes": [
+      {
+        "after": {
+          "actual_end_min": 230,
+          "actual_start_min": 210,
+          "card_id": "cd-0033",
+          "paid_from_budget": false,
+          "participant_id": "frank",
+          "period_id": "p3",
+          "result_id": "re-0036",
+          "result_revision": 0,
+          "result_seq": 96,
+          "revisions": [],
+          "score": 77,
+          "skipped_reason": "insufficient_period_budget",
+          "station_id": "north",
+          "subsidy_cents": 500,
+          "venue_id": "venue-north",
+          "venue_name": "North Hall venue",
+          "visit_id": "vi-0034",
+          "visit_source": "online"
+        },
+        "before": null,
+        "card_id": "cd-0033",
+        "change": "added"
+      }
+    ],
+    "payment_ids": [],
+    "replayed": false,
+    "new_payments": []
+  },
+  "payments": [
+    {
+      "amount_cents": 400,
+      "created_cutoff_min": 200,
+      "id": "pm-0014",
+      "money_unit": "cent",
+      "receipt": {
+        "action": "returned",
+        "note": "venue bank details were wrong",
+        "request_id": "receipt-east-1"
+      },
+      "request_id": "settle-1",
+      "settlement_id": "stle-0017",
+      "status": "returned",
+      "venue_id": "venue-east",
+      "venue_name": "East Gym venue"
+    },
+    {
+      "amount_cents": 500,
+      "created_cutoff_min": 200,
+      "id": "pm-0015",
+      "money_unit": "cent",
+      "receipt": {
+        "action": "paid",
+        "note": "bank transfer confirmed",
+        "request_id": "receipt-north-1"
+      },
+      "request_id": "settle-1",
+      "settlement_id": "stle-0017",
+      "status": "paid",
+      "venue_id": "venue-north",
+      "venue_name": "North Hall venue"
+    },
+    {
+      "amount_cents": 600,
+      "created_cutoff_min": 200,
+      "id": "pm-0016",
+      "money_unit": "cent",
+      "receipt": null,
+      "request_id": "settle-1",
+      "settlement_id": "stle-0017",
+      "status": "pending_receipt",
+      "venue_id": "venue-west",
+      "venue_name": "West Studio venue"
+    },
+    {
+      "amount_cents": 800,
+      "created_cutoff_min": 200,
+      "id": "pm-0030",
+      "money_unit": "cent",
+      "receipt": null,
+      "request_id": "settle-2",
+      "settlement_id": "stle-0032",
+      "status": "pending_receipt",
+      "venue_id": "venue-east",
+      "venue_name": "East Gym venue"
+    },
+    {
+      "amount_cents": 600,
+      "created_cutoff_min": 200,
+      "id": "pm-0031",
+      "money_unit": "cent",
+      "receipt": null,
+      "request_id": "settle-2",
+      "settlement_id": "stle-0032",
+      "status": "pending_receipt",
+      "venue_id": "venue-west",
+      "venue_name": "West Studio venue"
+    }
+  ],
+  "overview": {
+    "cutoff_min": 300,
+    "entries": [
+      {
+        "actual_end_min": 50,
+        "actual_start_min": 30,
+        "card_id": "cd-0005",
+        "paid_from_budget": true,
+        "participant_id": "bob",
+        "period_id": "p1",
+        "result_id": "re-0008",
+        "result_revision": 0,
+        "result_seq": 34,
+        "revisions": [],
+        "score": 75,
+        "skipped_reason": null,
+        "station_id": "west",
+        "subsidy_cents": 600,
+        "venue_id": "venue-west",
+        "venue_name": "West Studio venue",
+        "visit_id": "vi-0006",
+        "visit_source": "online"
+      },
+      {
+        "actual_end_min": 60,
+        "actual_start_min": 40,
+        "card_id": "cd-0001",
+        "paid_from_budget": true,
+        "participant_id": "alice",
+        "period_id": "p1",
+        "result_id": "re-0022",
+        "result_revision": 0,
+        "result_seq": 65,
+        "revisions": [],
+        "score": 90,
+        "skipped_reason": null,
+        "station_id": "west",
+        "subsidy_cents": 600,
+        "venue_id": "venue-west",
+        "venue_name": "West Studio venue",
+        "visit_id": "vi-0020",
+        "visit_source": "online"
+      },
+      {
+        "actual_end_min": 130,
+        "actual_start_min": 110,
+        "card_id": "cd-0009",
+        "paid_from_budget": true,
+        "participant_id": "carol",
+        "period_id": "p2",
+        "result_id": "re-0012",
+        "result_revision": 0,
+        "result_seq": 45,
+        "revisions": [],
+        "score": 65,
+        "skipped_reason": null,
+        "station_id": "east",
+        "subsidy_cents": 400,
+        "venue_id": "venue-east",
+        "venue_name": "East Gym venue",
+        "visit_id": "vi-0010",
+        "visit_source": "online"
+      },
+      {
+        "actual_end_min": 170,
+        "actual_start_min": 150,
+        "card_id": "cd-0023",
+        "paid_from_budget": true,
+        "participant_id": "erin",
+        "period_id": "p2",
+        "result_id": "re-0027",
+        "result_revision": 0,
+        "result_seq": 75,
+        "revisions": [],
+        "score": 81,
+        "skipped_reason": null,
+        "station_id": "east",
+        "subsidy_cents": 400,
+        "venue_id": "venue-east",
+        "venue_name": "East Gym venue",
+        "visit_id": "vi-0026",
+        "visit_source": "offline"
+      },
+      {
+        "actual_end_min": 230,
+        "actual_start_min": 210,
+        "card_id": "cd-0033",
+        "paid_from_budget": false,
+        "participant_id": "frank",
+        "period_id": "p3",
+        "result_id": "re-0036",
+        "result_revision": 0,
+        "result_seq": 96,
+        "revisions": [],
+        "score": 77,
+        "skipped_reason": "insufficient_period_budget",
+        "station_id": "north",
+        "subsidy_cents": 500,
+        "venue_id": "venue-north",
+        "venue_name": "North Hall venue",
+        "visit_id": "vi-0034",
+        "visit_source": "online"
+      }
+    ],
+    "money_unit": "cent",
+    "rule_id": "subsidy-experience-1",
+    "settlements": [
+      {
+        "cutoff_min": 200,
+        "id": "stle-0017",
+        "request_id": "settle-1"
+      },
+      {
+        "cutoff_min": 200,
+        "id": "stle-0032",
+        "request_id": "settle-2"
+      },
+      {
+        "cutoff_min": 300,
+        "id": "stle-0038",
+        "request_id": "settle-3"
+      }
+    ],
+    "venues": [
+      {
+        "accrued_subsidy_cents": 800,
+        "available_balance_cents": 0,
+        "paid_cents": 0,
+        "pending_receipt_cents": 800,
+        "returned_cents": 400,
+        "venue_id": "venue-east",
+        "venue_name": "East Gym venue"
+      },
+      {
+        "accrued_subsidy_cents": 0,
+        "available_balance_cents": -500,
+        "paid_cents": 500,
+        "pending_receipt_cents": 0,
+        "returned_cents": 0,
+        "venue_id": "venue-north",
+        "venue_name": "North Hall venue"
+      },
+      {
+        "accrued_subsidy_cents": 1200,
+        "available_balance_cents": 0,
+        "paid_cents": 0,
+        "pending_receipt_cents": 1200,
+        "returned_cents": 0,
+        "venue_id": "venue-west",
+        "venue_name": "West Studio venue"
+      }
+    ],
+    "view": "live_recomputed_not_a_settlement"
+  },
+  "restart": {
+    "replayed_settlement": "stle-0017",
+    "payment_count_before": 5,
+    "payment_count_after": 5,
+    "receipt_replay_status": "paid"
+  }
+}

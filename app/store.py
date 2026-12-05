@@ -20,6 +20,10 @@ RESULTS = "results"
 REVISIONS = "revisions"
 SNAPSHOTS = "snapshots"
 OFFLINE = "offline_reports"
+SUBSIDY_RULES = "subsidy_rules"
+SETTLEMENTS = "settlements"
+PAYMENTS = "payments"
+REQUESTS = "request_log"
 
 PREFIX = {
     STATIONS: "st",
@@ -30,6 +34,10 @@ PREFIX = {
     VISITS: "vi",
     RESULTS: "re",
     REVISIONS: "rv",
+    SUBSIDY_RULES: "sr",
+    SETTLEMENTS: "stle",
+    PAYMENTS: "pm",
+    REQUESTS: "rq",
 }
 
 
@@ -49,6 +57,10 @@ class Store:
         self.revisions: dict = {}
         self.snapshots: dict = {}
         self.offline_reports: dict = {}
+        self.subsidy_rules: dict = {}
+        self.settlements: dict = {}
+        self.payments: dict = {}
+        self.request_log: dict = {}
         self.seq = 0
         self._io = threading.Lock()
         if path:
@@ -71,6 +83,10 @@ class Store:
             REVISIONS: self.revisions,
             SNAPSHOTS: self.snapshots,
             OFFLINE: self.offline_reports,
+            SUBSIDY_RULES: self.subsidy_rules,
+            SETTLEMENTS: self.settlements,
+            PAYMENTS: self.payments,
+            REQUESTS: self.request_log,
         }
 
     # -------------------------------------------------------------- allocation

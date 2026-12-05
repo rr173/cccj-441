@@ -8,6 +8,7 @@ from typing import Optional
 
 from . import domain as d
 from .domain import EventError
+from .finance import FinanceMixin
 from .store import (CARDS, CHALLENGES, OFFLINE, PARTICIPANTS, RESERVATIONS,
                     RESULTS, REVISIONS, SNAPSHOTS, STATIONS, VISITS, Store)
 
@@ -15,7 +16,7 @@ SESSION_START = 0
 SESSION_END = 1440
 
 
-class EventService:
+class EventService(FinanceMixin):
     def __init__(self, journal_path: Optional[str] = None,
                  reset_enabled: bool = False) -> None:
         self.store = Store(journal_path)

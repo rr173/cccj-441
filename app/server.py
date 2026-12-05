@@ -42,6 +42,18 @@ ROUTES = [
     ("GET", re.compile(r"^/results/(?P<result_id>[^/]+)$"), "get_result"),
     ("POST", re.compile(r"^/offline/reports$"), "submit_offline_reports"),
     ("GET", re.compile(r"^/offline/reports$"), "list_offline_reports"),
+    ("POST", re.compile(r"^/finance/subsidy-rules$"), "register_subsidy_rule"),
+    ("GET", re.compile(r"^/finance/subsidy-rules/current$"), "get_subsidy_rule"),
+    ("POST", re.compile(r"^/finance/settlements$"), "settle_subsidies"),
+    ("GET", re.compile(r"^/finance/settlements$"), "list_settlements"),
+    ("GET", re.compile(r"^/finance/settlements/(?P<settlement_id>[^/]+)$"),
+     "get_settlement"),
+    ("GET", re.compile(r"^/finance/payments$"), "list_payments"),
+    ("GET", re.compile(r"^/finance/payments/(?P<payment_id>[^/]+)$"),
+     "get_payment"),
+    ("POST", re.compile(r"^/finance/payments/(?P<payment_id>[^/]+)/receipt$"),
+     "confirm_payment"),
+    ("GET", re.compile(r"^/finance/overview$"), "finance_overview"),
     ("POST", re.compile(r"^/admin/reset$"), "reset"),
     ("GET", re.compile(r"^/audit/events$"), "audit_events"),
     ("GET", re.compile(r"^/health$"), "health"),
@@ -145,6 +157,43 @@ class Api:
 
     def _list_offline_reports(self, kw, query, body):
         return 200, self.service.list_offline_reports()
+
+    def _register_subsidy_rule(self, kw, query, body):
+        return 201, self.service.register_subsidy_rule(body)
+
+    def _get_subsidy_rule(self, kw, query, body):
+        return 200, self.service.get_subsidy_rule()
+
+    def _settle_subsidies(self, kw, query, body):
+        result = self.service.settle_subsidies(body)
+        return (200 if result["replayed"] else 201), result
+
+    def _list_settlements(self, kw, query, body):
+        return 200, self.service.list_settlements()
+
+    def _get_settlement(self, kw, query, body):
+        return 200, self.service.get_settlement(kw["settlement_id"])
+
+    def _list_payments(self, kw, query, body):
+        venue = query.get("venue_id", [None])[0]
+        return 200, self.service.list_payments(venue)
+
+    def _get_payment(self, kw, query, body):
+        return 200, self.service.get_payment(kw["payment_id"])
+
+    def _confirm_payment(self, kw, query, body):
+        result = self.service.confirm_payment(kw["payment_id"], body)
+        return (200 if result["replayed"] else 201), result
+
+    def _finance_overview(self, kw, query, body):
+        cutoff = query.get("cutoff_min", [None])[0]
+        if cutoff is not None:
+            try:
+                cutoff = int(cutoff)
+            except ValueError:
+                raise EventError("invalid_field",
+                                 "cutoff_min must be an integer", 422)
+        return 200, self.service.finance_overview(cutoff)
 
     def _reset(self, kw, query, body):
         self.service.reset()
