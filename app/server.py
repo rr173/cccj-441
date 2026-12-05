@@ -1,0 +1,270 @@
+"""Minimal HTTP API on the standard library (no third-party dependencies)."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from typing import Any, Optional
+from urllib.parse import parse_qs, urlparse
+
+from .domain import EventError
+from .service import EventService
+
+ROUTES = [
+    ("POST", re.compile(r"^/challenges$"), "create_challenge"),
+    ("GET", re.compile(r"^/challenges$"), "list_challenges"),
+    ("PATCH", re.compile(r"^/challenges/(?P<cid>[^/]+)$"), "patch_challenge"),
+    ("POST", re.compile(r"^/stations$"), "create_station"),
+    ("GET", re.compile(r"^/stations$"), "list_stations"),
+    ("PATCH", re.compile(r"^/stations/(?P<sid>[^/]+)$"), "patch_station"),
+    ("POST", re.compile(r"^/stations/(?P<sid>[^/]+)/close$"), "close_station"),
+    ("POST", re.compile(r"^/stations/(?P<sid>[^/]+)/reopen$"), "reopen_station"),
+    ("GET", re.compile(r"^/stations/(?P<sid>[^/]+)/schedule$"), "station_schedule"),
+    ("POST", re.compile(r"^/participants$"), "create_participant"),
+    ("GET", re.compile(r"^/participants/(?P<pid>[^/]+)/status$"),
+     "participant_status"),
+    ("GET", re.compile(r"^/participants/(?P<pid>[^/]+)/score$"), "score_view"),
+    ("GET", re.compile(r"^/participants/(?P<pid>[^/]+)/next$"), "next_steps"),
+    ("POST", re.compile(r"^/cards$"), "issue_card"),
+    ("GET", re.compile(r"^/cards/(?P<card_id>[^/]+)$"), "get_card"),
+    ("POST", re.compile(r"^/cards/(?P<card_id>[^/]+)/close$"), "close_card"),
+    ("POST", re.compile(r"^/cards/(?P<card_id>[^/]+)/admit$"), "admit"),
+    ("POST", re.compile(r"^/visits/(?P<visit_id>[^/]+)/complete$"), "complete"),
+    ("POST", re.compile(r"^/visits/(?P<visit_id>[^/]+)/start$"), "start"),
+    ("POST", re.compile(r"^/visits/(?P<visit_id>[^/]+)/cancel$"), "cancel"),
+    ("GET", re.compile(r"^/visits/(?P<visit_id>[^/]+)$"), "get_visit"),
+    ("POST", re.compile(r"^/visits/(?P<visit_id>[^/]+)/replan$"), "replan"),
+    ("POST", re.compile(r"^/results/(?P<result_id>[^/]+)/correct$"),
+     "correct_result"),
+    ("GET", re.compile(r"^/results/(?P<result_id>[^/]+)$"), "get_result"),
+    ("POST", re.compile(r"^/offline/reports$"), "submit_offline_reports"),
+    ("GET", re.compile(r"^/offline/reports$"), "list_offline_reports"),
+    ("POST", re.compile(r"^/admin/reset$"), "reset"),
+    ("GET", re.compile(r"^/audit/events$"), "audit_events"),
+    ("GET", re.compile(r"^/health$"), "health"),
+]
+
+
+class Api:
+    def __init__(self, service: EventService) -> None:
+        self.service = service
+
+    def handle(self, method: str, path: str,
+               query: dict, body: Optional[dict]) -> tuple[int, Any]:
+        for route_method, pattern, name in ROUTES:
+            match = pattern.match(path)
+            if not match or route_method != method:
+                continue
+            kwargs = {k: v for k, v in match.groupdict().items()}
+            return getattr(self, "_" + name)(kwargs, query, body or {})
+        raise EventError("not_found", "no route for " + method + " " + path, 404)
+
+    # -------------------------------------------------------------- handlers
+    def _create_challenge(self, kw, query, body):
+        return 201, self.service.create_challenge(body)
+
+    def _list_challenges(self, kw, query, body):
+        return 200, self.service.list_challenges()
+
+    def _patch_challenge(self, kw, query, body):
+        return 200, self.service.patch_challenge(kw["cid"], body)
+
+    def _create_station(self, kw, query, body):
+        return 201, self.service.create_station(body)
+
+    def _list_stations(self, kw, query, body):
+        return 200, self.service.list_stations()
+
+    def _patch_station(self, kw, query, body):
+        return 200, self.service.patch_station(kw["sid"], body)
+
+    def _close_station(self, kw, query, body):
+        return 200, self.service.close_station(kw["sid"], body)
+
+    def _reopen_station(self, kw, query, body):
+        return 200, self.service.reopen_station(kw["sid"], body)
+
+    def _station_schedule(self, kw, query, body):
+        return 200, self.service.station_schedule(kw["sid"])
+
+    def _create_participant(self, kw, query, body):
+        return 201, self.service.create_participant(body)
+
+    def _participant_status(self, kw, query, body):
+        return 200, self.service.participant_status(kw["pid"])
+
+    def _score_view(self, kw, query, body):
+        return 200, self.service.score_view(kw["pid"])
+
+    def _next_steps(self, kw, query, body):
+        at_min = query.get("at_min", ["0"])[0]
+        try:
+            at = int(at_min)
+        except ValueError:
+            raise EventError("invalid_field", "at_min must be an integer", 422)
+        return 200, self.service.next_steps(kw["pid"], at)
+
+    def _issue_card(self, kw, query, body):
+        return 201, self.service.issue_card(body)
+
+    def _get_card(self, kw, query, body):
+        return 200, self.service.get_card(kw["card_id"])
+
+    def _close_card(self, kw, query, body):
+        return 200, self.service.close_card(kw["card_id"], body)
+
+    def _admit(self, kw, query, body):
+        return 201, self.service.admit(kw["card_id"], body)
+
+    def _complete(self, kw, query, body):
+        return 200, self.service.complete(kw["visit_id"], body)
+
+    def _start(self, kw, query, body):
+        return 200, self.service.start(kw["visit_id"], body)
+
+    def _cancel(self, kw, query, body):
+        return 200, self.service.cancel(kw["visit_id"], body)
+
+    def _get_visit(self, kw, query, body):
+        return 200, self.service.get_visit(kw["visit_id"])
+
+    def _replan(self, kw, query, body):
+        return 200, self.service.replan(kw["visit_id"], body)
+
+    def _correct_result(self, kw, query, body):
+        return 200, self.service.correct_result(kw["result_id"], body)
+
+    def _get_result(self, kw, query, body):
+        return 200, self.service.get_result(kw["result_id"])
+
+    def _submit_offline_reports(self, kw, query, body):
+        return 200, self.service.submit_offline_reports(body)
+
+    def _list_offline_reports(self, kw, query, body):
+        return 200, self.service.list_offline_reports()
+
+    def _reset(self, kw, query, body):
+        self.service.reset()
+        return 200, {"reset": True}
+
+    def _audit_events(self, kw, query, body):
+        limit = query.get("limit", ["100"])[0]
+        try:
+            limit = int(limit)
+        except ValueError:
+            raise EventError("invalid_field", "limit must be an integer", 422)
+        return 200, self.service.audit_events(limit)
+
+    def _health(self, kw, query, body):
+        return 200, {"ok": True}
+
+
+class Handler(BaseHTTPRequestHandler):
+    service: EventService
+    server_version = "ChallengeEvent/1.0"
+
+    def log_message(self, fmt: str, *args: Any) -> None:
+        if os.environ.get("EVENT_LOG", "").lower() in ("1", "true", "debug"):
+            super().log_message(fmt, *args)
+
+    def _dispatch(self, method: str) -> None:
+        parsed = urlparse(self.path)
+        path = parsed.path.rstrip("/") or "/"
+        query = parse_qs(parsed.query)
+        body: Optional[dict] = None
+        length = int(self.headers.get("Content-Length") or 0)
+        raw = self.rfile.read(length) if length else b""
+        if raw:
+            try:
+                body = json.loads(raw.decode("utf-8"))
+            except (ValueError, UnicodeDecodeError):
+                self._send(400, {"error": {"code": "invalid_json",
+                                           "message": "body must be valid JSON"}})
+                return
+            if not isinstance(body, dict):
+                self._send(400, {"error": {"code": "invalid_json",
+                                           "message": "body must be an object"}})
+                return
+        api = Api(self.service)
+        try:
+            status, payload = api.handle(method, path, query, body)
+        except EventError as exc:
+            status, payload = exc.status, exc.as_dict()
+        except Exception as exc:  # defensive: report, never leak a traceback
+            status, payload = 500, {"error": {"code": "internal_error",
+                                              "message": str(exc)}}
+        self._send(status, payload)
+
+    def _send(self, status: int, payload: Any) -> None:
+        data = json.dumps(payload, ensure_ascii=False, sort_keys=True).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self) -> None:
+        self._dispatch("GET")
+
+    def do_POST(self) -> None:
+        self._dispatch("POST")
+
+    def do_PATCH(self) -> None:
+        self._dispatch("PATCH")
+
+
+def build_server(host: str = "127.0.0.1", port: int = 0,
+                 journal_path: Optional[str] = None,
+                 reset_enabled: bool = False) -> tuple[ThreadingHTTPServer,
+                                                      EventService]:
+    service = EventService(journal_path, reset_enabled)
+    handler = type("BoundHandler", (Handler,), {"service": service})
+    server = ThreadingHTTPServer((host, port), handler)
+    return server, service
+
+
+def main(argv: Optional[list] = None) -> int:
+    parser = argparse.ArgumentParser(description="Challenge event backend")
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=8080)
+    parser.add_argument("--journal", default=None,
+                        help="append-only JSONL journal path")
+    parser.add_argument("--seed", default=None,
+                        help="seed JSON file loaded on start (if empty state)")
+    parser.add_argument("--reset", action="store_true",
+                        help="enable POST /admin/reset")
+    args = parser.parse_args(argv)
+    server, service = build_server(args.host, args.port, args.journal, args.reset)
+    if args.seed:
+        seed(service, args.seed)
+    host, port = server.server_address[0], server.server_address[1]
+    print("listening on http://%s:%d" % (host, port), flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+    return 0
+
+
+def seed(service: EventService, path: str) -> None:
+    """Load stations/challenges/participants from a JSON seed (idempotent)."""
+    with open(path, "r", encoding="utf-8") as handle:
+        data = json.load(handle)
+    for challenge in data.get("challenges", []):
+        if challenge["id"] not in service.store.challenges:
+            service.create_challenge(challenge)
+    for station in data.get("stations", []):
+        if station["id"] not in service.store.stations:
+            service.create_station(station)
+    for participant in data.get("participants", []):
+        if participant["id"] not in service.store.participants:
+            service.create_participant(participant)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

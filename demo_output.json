@@ -1,0 +1,205 @@
+{
+  "card": {
+    "card": {
+      "challenge_id": "speed",
+      "challenge_snapshot_id": "cd-0001",
+      "closure_reason": null,
+      "id": "cd-0001",
+      "issued_min": 0,
+      "moves": 1,
+      "participant_id": "alice",
+      "slot": {
+        "reservation_id": null,
+        "status": "free"
+      },
+      "status": "complete"
+    },
+    "counted_results": [
+      {
+        "card_id": "cd-0001",
+        "challenge_id": "speed",
+        "config_list": [
+          "wheelchair"
+        ],
+        "counted": true,
+        "id": "re-0018",
+        "note": "",
+        "participant_id": "alice",
+        "reason": "",
+        "revision": 0,
+        "score": 97,
+        "segment": "mat",
+        "seq": 63,
+        "source": "online",
+        "station_id": "west",
+        "superseded": false,
+        "variant": "speed-a",
+        "visit_id": "vi-0016"
+      }
+    ],
+    "score": 97,
+    "snapshot": {
+      "allowed_configs": [
+        [],
+        [
+          "wheelchair"
+        ],
+        [
+          "sign",
+          "wheelchair"
+        ]
+      ],
+      "card_id": "cd-0001",
+      "challenge_id": "speed",
+      "duration_min": 20,
+      "id": "cd-0001",
+      "per_card_limit": 100,
+      "scoring_rule": "max",
+      "variants": [
+        "speed-a",
+        "speed-b",
+        "speed-c"
+      ],
+      "window": {
+        "end_min": 300,
+        "start_min": 0
+      }
+    }
+  },
+  "score": {
+    "challenges": [
+      {
+        "card_id": "cd-0001",
+        "card_status": "complete",
+        "challenge_id": "speed",
+        "counted_result_id": "re-0018",
+        "counted_station_id": "west",
+        "score": 97
+      }
+    ],
+    "participant_id": "alice",
+    "total_score": 97
+  },
+  "bob_score": {
+    "challenges": [
+      {
+        "card_id": "cd-0002",
+        "card_status": "complete",
+        "challenge_id": "speed",
+        "counted_result_id": "re-0020",
+        "counted_station_id": "west",
+        "score": 93
+      }
+    ],
+    "participant_id": "bob",
+    "total_score": 93
+  },
+  "offline": {
+    "accepted": 1,
+    "outcomes": [
+      {
+        "client_ref": "kiosk-17-bob",
+        "replayed": false,
+        "report": {
+          "card_id": "cd-0002",
+          "challenge_id": "speed",
+          "client_ref": "kiosk-17-bob",
+          "config_list": [],
+          "detail": {
+            "granted_config": [],
+            "granted_seq": "rs-0013",
+            "granted_variant": "speed-a",
+            "granted_window": [
+              46,
+              66
+            ],
+            "visit_id": "vi-0012"
+          },
+          "end_min": 66,
+          "id": "kiosk-17-bob",
+          "participant_id": "bob",
+          "reason": "",
+          "result_id": "re-0020",
+          "score": 93,
+          "segment": "mat",
+          "start_min": 46,
+          "station_closed_after_authorization": false,
+          "station_id": "west",
+          "status": "accepted",
+          "variant": "speed-a",
+          "visit_id": "vi-0019"
+        },
+        "status": "accepted"
+      }
+    ],
+    "rejected": 0
+  },
+  "next": {
+    "at_min": 120,
+    "participant": {
+      "card_ids": [
+        "cd-0001"
+      ],
+      "id": "alice",
+      "move_count": 1,
+      "name": "Alice",
+      "required_config": [
+        "wheelchair"
+      ],
+      "zone": "A"
+    },
+    "pending": [
+      {
+        "action": "done",
+        "card_id": "cd-0001",
+        "challenge_id": "speed",
+        "counted_result_id": "re-0018",
+        "score": 97,
+        "title": "Speed Run"
+      }
+    ]
+  },
+  "bob_next": {
+    "at_min": 120,
+    "participant": {
+      "card_ids": [
+        "cd-0002"
+      ],
+      "id": "bob",
+      "move_count": 1,
+      "name": "Bob",
+      "required_config": [],
+      "zone": "B"
+    },
+    "pending": [
+      {
+        "action": "done",
+        "card_id": "cd-0002",
+        "challenge_id": "speed",
+        "counted_result_id": "re-0020",
+        "score": 93,
+        "title": "Speed Run"
+      }
+    ]
+  },
+  "equivalent_variants": {
+    "score": 60,
+    "counted": 1,
+    "results": [
+      [
+        "speed-b",
+        "east",
+        60,
+        true,
+        false
+      ],
+      [
+        "speed-c",
+        "south",
+        60,
+        false,
+        true
+      ]
+    ]
+  }
+}

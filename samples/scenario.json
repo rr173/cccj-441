@@ -1,0 +1,70 @@
+{
+  "challenges": [
+    {
+      "id": "speed",
+      "title": "Speed Run",
+      "equivalence": {
+        "variants": ["speed-a", "speed-b", "speed-c"],
+        "allowed_configs": [[], ["wheelchair"], ["wheelchair", "sign"]],
+        "scoring_rule": "max"
+      },
+      "scoring": {"per_card_limit": 100},
+      "duration_min": 20,
+      "window": {"start_min": 0, "end_min": 300}
+    },
+    {
+      "id": "accuracy",
+      "title": "Accuracy Lab",
+      "equivalence": {
+        "variants": ["acc-1", "acc-2"],
+        "allowed_configs": [[], ["braille"]],
+        "scoring_rule": "max"
+      },
+      "scoring": {"per_card_limit": 50},
+      "duration_min": 15,
+      "window": {"start_min": 0, "end_min": 300}
+    }
+  ],
+  "stations": [
+    {
+      "id": "north",
+      "name": "North Hall",
+      "variants": ["speed-a"],
+      "capabilities": ["wheelchair"],
+      "segments": [{"name": "mat", "capacity": 2}],
+      "travel_minutes": {"A": 4, "B": 12, "C": 20}
+    },
+    {
+      "id": "east",
+      "name": "East Gym",
+      "variants": ["speed-b", "acc-1"],
+      "capabilities": ["wheelchair", "sign"],
+      "segments": [{"name": "hall", "capacity": 2}, {"name": "back", "capacity": 1}],
+      "travel_minutes": {"A": 9, "B": 3, "C": 15}
+    },
+    {
+      "id": "south",
+      "name": "South Court",
+      "variants": ["speed-c", "acc-2"],
+      "capabilities": ["braille"],
+      "segments": [{"name": "court", "capacity": 1}],
+      "travel_minutes": {"A": 14, "B": 11, "C": 2}
+    },
+    {
+      "id": "west",
+      "name": "West Studio",
+      "variants": ["speed-a"],
+      "capabilities": ["wheelchair"],
+      "segments": [{"name": "mat", "capacity": 1}],
+      "travel_minutes": {"A": 18, "B": 15, "C": 9}
+    }
+  ],
+  "participants": [
+    {"id": "alice", "name": "Alice", "zone": "A", "required_config": ["wheelchair"]},
+    {"id": "bob", "name": "Bob", "zone": "B", "required_config": []},
+    {"id": "carol", "name": "Carol", "zone": "C", "required_config": ["wheelchair", "sign"]},
+    {"id": "dave", "name": "Dave", "zone": "C", "required_config": ["braille"]},
+    {"id": "erin", "name": "Erin", "zone": "B", "required_config": []},
+    {"id": "frank", "name": "Frank", "zone": "A", "required_config": []}
+  ]
+}
