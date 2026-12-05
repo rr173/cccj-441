@@ -87,6 +87,12 @@ ROUTES = [
      "get_handoff"),
     ("GET", re.compile(r"^/equipment/clock$"), "equipment_clock"),
     ("GET", re.compile(r"^/equipment/overview$"), "equipment_overview"),
+    ("POST", re.compile(r"^/terminals$"), "register_terminal"),
+    ("GET", re.compile(r"^/terminals$"), "list_terminals"),
+    ("GET", re.compile(r"^/terminals/(?P<tid>[^/]+)$"), "get_terminal"),
+    ("PATCH", re.compile(r"^/terminals/(?P<tid>[^/]+)$"), "update_terminal"),
+    ("GET", re.compile(r"^/terminal/roster/snapshot$"), "roster_snapshot"),
+    ("GET", re.compile(r"^/terminal/roster/changes$"), "roster_changes"),
     ("POST", re.compile(r"^/admin/reset$"), "reset"),
     ("GET", re.compile(r"^/audit/events$"), "audit_events"),
     ("GET", re.compile(r"^/health$"), "health"),
@@ -94,8 +100,10 @@ ROUTES = [
 
 
 class Api:
-    def __init__(self, service: EventService) -> None:
+    def __init__(self, service: EventService,
+                 terminal_token: Optional[str] = None) -> None:
         self.service = service
+        self.terminal_token = terminal_token
 
     def handle(self, method: str, path: str,
                query: dict, body: Optional[dict]) -> tuple[int, Any]:
@@ -302,6 +310,29 @@ class Api:
     def _equipment_overview(self, kw, query, body):
         return 200, self.service.equipment_overview()
 
+    # --------------------------------------------------------------- roster
+    def _register_terminal(self, kw, query, body):
+        return 201, self.service.register_terminal(body)
+
+    def _list_terminals(self, kw, query, body):
+        return 200, self.service.list_terminals()
+
+    def _get_terminal(self, kw, query, body):
+        return 200, self.service.get_terminal(kw["tid"])
+
+    def _update_terminal(self, kw, query, body):
+        return 200, self.service.update_terminal(kw["tid"], body)
+
+    def _roster_snapshot(self, kw, query, body):
+        page = query.get("page", [None])[0]
+        return 200, self.service.roster_snapshot(
+            self.terminal_token, page=page, limit=_query_limit(query, 50))
+
+    def _roster_changes(self, kw, query, body):
+        after = query.get("after", [None])[0]
+        return 200, self.service.roster_changes(
+            self.terminal_token, after=after, limit=_query_limit(query, 100))
+
     def _reset(self, kw, query, body):
         self.service.reset()
         return 200, {"reset": True}
@@ -316,6 +347,23 @@ class Api:
 
     def _health(self, kw, query, body):
         return 200, {"ok": True}
+
+
+def _query_limit(query: dict, default: int) -> int:
+    raw = query.get("limit", [None])[0]
+    if raw is None:
+        return default
+    try:
+        return int(raw)
+    except ValueError:
+        raise EventError("invalid_field", "limit must be an integer", 422)
+
+
+def _bearer_token(headers) -> Optional[str]:
+    auth = headers.get("Authorization") or ""
+    if auth.startswith("Bearer "):
+        return auth[len("Bearer "):].strip() or None
+    return None
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -344,7 +392,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(400, {"error": {"code": "invalid_json",
                                            "message": "body must be an object"}})
                 return
-        api = Api(self.service)
+        api = Api(self.service, _bearer_token(self.headers))
         try:
             status, payload = api.handle(method, path, query, body)
         except EventError as exc:

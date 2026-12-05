@@ -9,10 +9,11 @@ reconciled without silently consuming a slot.
 ## Run it
 
 ```bash
-python3 -m unittest discover -s tests -v      # 76 tests
+python3 -m unittest discover -s tests -v      # 105 tests
 python3 demo.py                                # event-flow demo -> demo_output.json
 python3 demo_finance.py                        # subsidy/finance demo -> demo_finance_output.json
 python3 demo_equipment.py                      # equipment manifest demo -> demo_equipment_output.json
+python3 demo_roster.py                         # reception roster sync demo -> demo_roster_output.json
 python3 -m app.server --port 8080 --seed samples/scenario.json
 ```
 
@@ -24,6 +25,11 @@ The equipment allocation feature (设备调配单) is documented in the
 [Equipment allocation manifest](#equipment-allocation-manifest-设备调配单)
 chapter below; its rerunnable story is `python3 demo_equipment.py` and its
 regression suite is `tests/test_equipment.py` (19 tests).
+
+The reception-desk roster sync (接待名单同步) is documented in the
+[Reception roster sync](#reception-roster-sync-接待名单同步) chapter below;
+its rerunnable story is `python3 demo_roster.py` and its regression suite is
+`tests/test_roster.py` (29 tests).
 
 ## Rules encoded
 
@@ -92,6 +98,11 @@ regression suite is `tests/test_equipment.py` (19 tests).
 | POST | `/finance/payments/{id}/receipt` | confirm a payment `paid` or `returned` |
 | GET | `/finance/payments`, `/finance/payments/{id}` | list / fetch payment receipts |
 | GET | `/finance/overview?cutoff_min=N` | live recomputed finance view (not a settlement) |
+| POST | `/terminals` | register a reception terminal, issue its access token (201) |
+| GET | `/terminals` · `/terminals/{id}` | list / fetch terminals (token never shown) |
+| PATCH | `/terminals/{id}` | adjust the station scope or disable/enable a terminal |
+| GET | `/terminal/roster/snapshot` | terminal-only: paginated first sync of the roster |
+| GET | `/terminal/roster/changes` | terminal-only: catch-up batches after a saved position |
 
 ## Venue subsidy settlement and payment receipts
 
@@ -377,6 +388,121 @@ durable answers `409 request_in_flight`.
 * The demo and tests are the executable operation manual:
   `demo_equipment.py` shows the full curl-equivalent call sequence including
   the late-sign cascade and restart; the test suite pins every error code.
+
+## Reception roster sync (接待名单同步)
+
+Reception-desk terminals of the co-hosted event keep a local call-number
+roster (叫号名单). While the network is down a terminal keeps what it has;
+when the link comes back it catches up on every committed change — most
+importantly closures, where the old station must drop the old call numbers
+and the replacement station must receive the new reception tasks. The
+rerunnable story is `python3 demo_roster.py` (writes
+`demo_roster_output.json`); the regression suite is
+`python3 -m unittest tests.test_roster -v` (29 tests).
+
+### What a terminal may see
+
+The roster is exactly the set of **admitted visits that still hold a valid
+reservation** (尚未完成的已接纳访问). Each entry is identified by its visit
+id and carries only:
+
+`visit_id` · `station_id` · `card_id` · `variant` · `segment` ·
+`planned_start_min` / `planned_end_min` · `config` (the assist configuration
+used this time) · `started` (whether the start was registered).
+
+Scores, staff notes, participant details and relocation destinations are
+never delivered. A terminal only ever sees the stations the organizer
+assigned to it; removals carry only `visit_id` + `station_id`.
+
+### Organizer side (主办方): terminal administration
+
+The organizer keeps using the existing business interfaces for the event
+itself and manages terminals through three admin endpoints:
+
+```bash
+# Register a terminal and issue its credential (token shown exactly once).
+POST /terminals {"id": "desk-north", "label": "North Hall reception",
+                 "station_ids": ["north"], "token": "desk-north-secret"}
+# → 201 {"terminal": {..., "scope_version": 1}, "token": "desk-north-secret"}
+# Omit "token" to have the server generate one. station_ids must be one or
+# more existing stations; tokens are unique across terminals.
+
+GET /terminals            # list; GET /terminals/desk-north  # fetch
+# Views never include the token.
+
+PATCH /terminals/desk-north {"station_ids": ["east"]}   # 调岗: new scope
+PATCH /terminals/desk-north {"status": "disabled"}      # 停用 (or "active")
+```
+
+Changing `station_ids` bumps the terminal's `scope_version`, which
+**invalidates every outstanding page and position** of that terminal: they
+answer `409 scope_changed` and the terminal must clear its local roster and
+rebuild it under the new scope. A disabled terminal gets
+`403 terminal_disabled` on every sync call until it is re-enabled.
+
+### Terminal side (接待台): the sync protocol
+
+The terminal-facing entry exposes only roster sync. Both endpoints require
+the terminal credential as `Authorization: Bearer <token>`; a missing or
+unknown token answers `401`, and no terminal credential works anywhere else.
+
+**1. First sync — page through one committed snapshot:**
+
+```bash
+GET /terminal/roster/snapshot?limit=50        # first page (starts a snapshot)
+GET /terminal/roster/snapshot?page=<next_page>  # following pages
+```
+
+The first call freezes the roster at the current committed high-water mark
+(`anchor_seq`) and journals the snapshot, so **every page reflects the same
+committed point in time** and an unfinished first sync keeps paging after a
+service restart. Pages come back with `entries`, `has_more` and a
+`next_page` token; the **last page adds `position`**, the cursor for
+catch-up reads.
+
+**2. Catch-up — read committed batches in business-action order:**
+
+```bash
+GET /terminal/roster/changes?after=<position>&limit=100
+# → {"batches": [{"id", "seq", "action",
+#                 "added": [...], "updated": [...],
+#                 "removed": [{"visit_id", "station_id"}]}],
+#    "next_position": "...", "has_more": false}
+```
+
+Each batch is one committed business action (`admit`, `start`, `complete`,
+`cancel`, `close_card`, `close_station`, `replan`, `offline_reports`)
+filtered to the terminal's stations. Batches are the atomic unit: **a batch
+is delivered whole or not at all**, so one closure that moves several
+visits always arrives as a single batch — the old station's removals and
+the replacement station's additions each land together on their own desks.
+A visit that appeared and left while the terminal was offline is delivered
+as both changes, in commit order. Batches have stable ids and are never
+rewritten, so a terminal re-reads unprocessed batches simply by re-sending
+its last saved position; it persists `next_position` only after applying
+the returned batches. Batches that touch none of the terminal's stations
+are skipped while the position still advances past them.
+
+**3. Failure handling:** `409 scope_changed` → clear the local roster and
+restart from a fresh snapshot; `403 terminal_disabled` → stop until the
+organizer re-enables; `403 position_terminal_mismatch` → the position
+belongs to another terminal (positions are never transferable).
+
+### Consistency and durability
+
+* All roster-relevant mutations run under the same service lock, and the
+  roster diff is computed **after** the whole business action commits, so
+  sync only ever sees complete actions; a failed action (e.g. a refused
+  admission) emits no batch. Paging and catch-up proceed while the center
+  keeps admitting, relocating, cancelling and accepting offline reports.
+* Terminals, batches and snapshots are all events in the append-only
+  journal: after a restart, committed changes remain catchable, an
+  unfinished first sync keeps paging from its original anchor, and batch
+  numbering continues without reuse. A journal that predates this feature
+  loads with its current admitted visits seeded directly into the first
+  sync (no phantom catch-up batch).
+* `POST /admin/reset` wipes terminals, batches and snapshots together with
+  everything else.
 
 ## Sample run
 

@@ -1,6 +1,6 @@
 {
-  "journal_path": "/tmp/tmpr_icw7ho/equipment-journal.jsonl",
-  "base": "http://127.0.0.1:37381",
+  "journal_path": "/tmp/tmpb2oa7rvf/equipment-journal.jsonl",
+  "base": "http://127.0.0.1:43555",
   "checks": {
     "A_east_uses_north_device": {
       "ok": true,

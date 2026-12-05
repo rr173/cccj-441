@@ -10,6 +10,7 @@ from . import domain as d
 from .domain import EventError
 from .equipment import EquipmentMixin
 from .finance import FinanceMixin
+from .roster import RosterMixin
 from .store import (CARDS, CHALLENGES, OFFLINE, PARTICIPANTS, RESERVATIONS,
                     RESULTS, REVISIONS, SNAPSHOTS, STATIONS, VISITS, Store)
 
@@ -17,12 +18,13 @@ SESSION_START = 0
 SESSION_END = 1440
 
 
-class EventService(FinanceMixin, EquipmentMixin):
+class EventService(FinanceMixin, EquipmentMixin, RosterMixin):
     def __init__(self, journal_path: Optional[str] = None,
                  reset_enabled: bool = False) -> None:
         self.store = Store(journal_path)
         self.lock = threading.RLock()
         self.reset_enabled = reset_enabled
+        self._init_roster()
 
     # ------------------------------------------------------------------ helpers
     def _record(self, kind: str, record: dict) -> dict:
@@ -293,6 +295,7 @@ class EventService(FinanceMixin, EquipmentMixin):
             card["closure_reason"] = reason
             card["slot"] = {"status": "free", "reservation_id": None}
             self._record(CARDS, card)
+            self._roster_sync("close_card")
             return self._card(card_id)
 
     # ------------------------------------------------------------ score helpers
@@ -445,6 +448,7 @@ class EventService(FinanceMixin, EquipmentMixin):
                 self._record(VISITS, visit)
                 self._record_result(visit, score=None, counted=False,
                                     reason="config_not_met", note=note)
+                self._roster_sync("admit")
                 return self._visit(visit_id)
 
             own_visit = self._active_visit_on_card(card_id)
@@ -486,6 +490,7 @@ class EventService(FinanceMixin, EquipmentMixin):
             self._record(VISITS, visit)
             card["slot"] = {"status": "reserved", "reservation_id": reservation["id"]}
             self._record(CARDS, card)
+            self._roster_sync("admit")
             return self._visit(visit_id)
 
     def _active_visit_on_card(self, card_id: str) -> Optional[str]:
@@ -576,6 +581,7 @@ class EventService(FinanceMixin, EquipmentMixin):
                 result = self._record_result(visit, score=None, counted=False,
                                              reason="config_not_met", note=note)
                 self._record(CARDS, card)
+                self._roster_sync("complete")
                 return {"visit": self._visit(visit_id), "result": result, "card": card}
             score = d.as_int(d.need(data, "score"), "score", 0,
                              snapshot["per_card_limit"])
@@ -589,6 +595,7 @@ class EventService(FinanceMixin, EquipmentMixin):
             result = self._record_result(visit, score=score, counted=True, reason="",
                                          note=note)
             card = self._recompute_card(card)
+            self._roster_sync("complete")
             return {"visit": self._visit(visit_id), "result": result,
                     "card": card, "score": self._card_score(card["id"])}
 
@@ -604,6 +611,7 @@ class EventService(FinanceMixin, EquipmentMixin):
                                   "at_min", 0)
             visit["start_min"] = started_at
             self._record(VISITS, visit)
+            self._roster_sync("start")
             return self._visit(visit_id)
 
     def cancel(self, visit_id: str, data: dict) -> dict:
@@ -624,6 +632,7 @@ class EventService(FinanceMixin, EquipmentMixin):
             if card["slot"]["status"] == "reserved" and card["status"] != "complete":
                 card["slot"] = {"status": "free", "reservation_id": None}
                 self._record(CARDS, card)
+            self._roster_sync("cancel")
             return self._visit(visit_id)
 
     def _release_reservation(self, reservation_id: Optional[str]) -> None:
@@ -692,6 +701,9 @@ class EventService(FinanceMixin, EquipmentMixin):
                     suspended.append(self._visit(visit["id"]))
                 else:
                     relocated.append(plan)
+            # One batch for the whole closure: every removal at the closed
+            # station and every new reception task land together.
+            self._roster_sync("close_station")
             return {
                 "station": self._station(station_id),
                 "relocated": relocated,
@@ -897,6 +909,7 @@ class EventService(FinanceMixin, EquipmentMixin):
                 raise EventError("slot_reserved",
                                  "card already holds a live admission", 409)
             plan = self._relocate_visit(visit, at_min)
+            self._roster_sync("replan")
             if plan is None:
                 return {"relocated": False, "visit": self._visit(visit_id)}
             return {"relocated": True, "from_visit": visit_id,
@@ -951,6 +964,7 @@ class EventService(FinanceMixin, EquipmentMixin):
             raise EventError("invalid_field", "reports must be a non-empty list", 422)
         with self.lock:
             outcomes = [self._submit_one(report) for report in reports]
+            self._roster_sync("offline_reports")
             return {
                 "accepted": len([o for o in outcomes if o["status"] == "accepted"]),
                 "rejected": len([o for o in outcomes if o["status"] == "rejected"]),
@@ -1419,3 +1433,4 @@ class EventService(FinanceMixin, EquipmentMixin):
             if path and os.path.exists(path):
                 os.remove(path)
             self.store = Store(path)
+            self._init_roster()

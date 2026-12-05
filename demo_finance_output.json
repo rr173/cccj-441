@@ -1,5 +1,5 @@
 {
-  "journal_path": "/tmp/tmp8yq49pvy/finance-journal.jsonl",
+  "journal_path": "/tmp/tmpn6d_8i2w/finance-journal.jsonl",
   "rule": {
     "id": "subsidy-experience-1",
     "money_unit": "cent",
@@ -52,7 +52,7 @@
     "title": "Experience event venue subsidies"
   },
   "first_settlement": {
-    "id": "stle-0017",
+    "id": "stle-0024",
     "cutoff_min": 200,
     "periods": [
       {
@@ -82,7 +82,7 @@
       {
         "card_id": "cd-0001",
         "participant_id": "alice",
-        "result_id": "re-0004",
+        "result_id": "re-0006",
         "revision": 0,
         "visit_id": "vi-0002",
         "station_id": "north",
@@ -94,11 +94,11 @@
         "skipped_reason": null
       },
       {
-        "card_id": "cd-0005",
+        "card_id": "cd-0008",
         "participant_id": "bob",
-        "result_id": "re-0008",
+        "result_id": "re-0012",
         "revision": 0,
-        "visit_id": "vi-0006",
+        "visit_id": "vi-0009",
         "station_id": "west",
         "venue_id": "venue-west",
         "period_id": "p1",
@@ -108,11 +108,11 @@
         "skipped_reason": null
       },
       {
-        "card_id": "cd-0009",
+        "card_id": "cd-0014",
         "participant_id": "carol",
-        "result_id": "re-0012",
+        "result_id": "re-0018",
         "revision": 0,
-        "visit_id": "vi-0010",
+        "visit_id": "vi-0015",
         "station_id": "east",
         "venue_id": "venue-east",
         "period_id": "p2",
@@ -129,7 +129,7 @@
         "deduction_cents": 0,
         "delta_cents": 400,
         "new_payment_cents": 400,
-        "new_payment_id": "pm-0014",
+        "new_payment_id": "pm-0021",
         "occupied_cents": 0,
         "paid_cents": 0,
         "pending_receipt_cents": 0,
@@ -144,7 +144,7 @@
         "deduction_cents": 0,
         "delta_cents": 500,
         "new_payment_cents": 500,
-        "new_payment_id": "pm-0015",
+        "new_payment_id": "pm-0022",
         "occupied_cents": 0,
         "paid_cents": 0,
         "pending_receipt_cents": 0,
@@ -159,7 +159,7 @@
         "deduction_cents": 0,
         "delta_cents": 600,
         "new_payment_cents": 600,
-        "new_payment_id": "pm-0016",
+        "new_payment_id": "pm-0023",
         "occupied_cents": 0,
         "paid_cents": 0,
         "pending_receipt_cents": 0,
@@ -178,9 +178,9 @@
           "paid_from_budget": true,
           "participant_id": "alice",
           "period_id": "p1",
-          "result_id": "re-0004",
+          "result_id": "re-0006",
           "result_revision": 0,
-          "result_seq": 23,
+          "result_seq": 25,
           "revisions": [],
           "score": 70,
           "skipped_reason": null,
@@ -199,13 +199,13 @@
         "after": {
           "actual_end_min": 50,
           "actual_start_min": 30,
-          "card_id": "cd-0005",
+          "card_id": "cd-0008",
           "paid_from_budget": true,
           "participant_id": "bob",
           "period_id": "p1",
-          "result_id": "re-0008",
+          "result_id": "re-0012",
           "result_revision": 0,
-          "result_seq": 34,
+          "result_seq": 38,
           "revisions": [],
           "score": 75,
           "skipped_reason": null,
@@ -213,24 +213,24 @@
           "subsidy_cents": 600,
           "venue_id": "venue-west",
           "venue_name": "West Studio venue",
-          "visit_id": "vi-0006",
+          "visit_id": "vi-0009",
           "visit_source": "online"
         },
         "before": null,
-        "card_id": "cd-0005",
+        "card_id": "cd-0008",
         "change": "added"
       },
       {
         "after": {
           "actual_end_min": 130,
           "actual_start_min": 110,
-          "card_id": "cd-0009",
+          "card_id": "cd-0014",
           "paid_from_budget": true,
           "participant_id": "carol",
           "period_id": "p2",
-          "result_id": "re-0012",
+          "result_id": "re-0018",
           "result_revision": 0,
-          "result_seq": 45,
+          "result_seq": 51,
           "revisions": [],
           "score": 65,
           "skipped_reason": null,
@@ -238,35 +238,35 @@
           "subsidy_cents": 400,
           "venue_id": "venue-east",
           "venue_name": "East Gym venue",
-          "visit_id": "vi-0010",
+          "visit_id": "vi-0015",
           "visit_source": "online"
         },
         "before": null,
-        "card_id": "cd-0009",
+        "card_id": "cd-0014",
         "change": "added"
       }
     ],
     "payment_ids": [
-      "pm-0014",
-      "pm-0015",
-      "pm-0016"
+      "pm-0021",
+      "pm-0022",
+      "pm-0023"
     ],
     "replayed": false,
     "new_payments": [
       {
-        "id": "pm-0014",
+        "id": "pm-0021",
         "venue_id": "venue-east",
         "amount_cents": 400,
         "status": "pending_receipt"
       },
       {
-        "id": "pm-0015",
+        "id": "pm-0022",
         "venue_id": "venue-north",
         "amount_cents": 500,
         "status": "pending_receipt"
       },
       {
-        "id": "pm-0016",
+        "id": "pm-0023",
         "venue_id": "venue-west",
         "amount_cents": 600,
         "status": "pending_receipt"
@@ -277,7 +277,7 @@
     "north_paid": {
       "amount_cents": 500,
       "created_cutoff_min": 200,
-      "id": "pm-0015",
+      "id": "pm-0022",
       "money_unit": "cent",
       "receipt": {
         "action": "paid",
@@ -285,7 +285,7 @@
         "request_id": "receipt-north-1"
       },
       "request_id": "settle-1",
-      "settlement_id": "stle-0017",
+      "settlement_id": "stle-0024",
       "status": "paid",
       "venue_id": "venue-north",
       "venue_name": "North Hall venue"
@@ -293,7 +293,7 @@
     "east_returned": {
       "amount_cents": 400,
       "created_cutoff_min": 200,
-      "id": "pm-0014",
+      "id": "pm-0021",
       "money_unit": "cent",
       "receipt": {
         "action": "returned",
@@ -301,7 +301,7 @@
         "request_id": "receipt-east-1"
       },
       "request_id": "settle-1",
-      "settlement_id": "stle-0017",
+      "settlement_id": "stle-0024",
       "status": "returned",
       "venue_id": "venue-east",
       "venue_name": "East Gym venue"
@@ -314,25 +314,25 @@
         "client_ref": "late-kiosk-erin",
         "replayed": false,
         "report": {
-          "card_id": "cd-0023",
+          "card_id": "cd-0032",
           "challenge_id": "speed",
           "client_ref": "late-kiosk-erin",
           "config_list": [],
           "detail": {
             "granted_config": [],
-            "granted_seq": "rs-0025",
+            "granted_seq": "rs-0034",
             "granted_variant": "speed-b",
             "granted_window": [
               150,
               170
             ],
-            "visit_id": "vi-0024"
+            "visit_id": "vi-0033"
           },
           "end_min": 170,
           "id": "late-kiosk-erin",
           "participant_id": "erin",
           "reason": "",
-          "result_id": "re-0027",
+          "result_id": "re-0037",
           "score": 81,
           "segment": "hall",
           "start_min": 150,
@@ -340,7 +340,7 @@
           "station_id": "east",
           "status": "accepted",
           "variant": "speed-b",
-          "visit_id": "vi-0026"
+          "visit_id": "vi-0036"
         },
         "status": "accepted"
       }
@@ -348,7 +348,7 @@
     "rejected": 0
   },
   "second_settlement": {
-    "id": "stle-0032",
+    "id": "stle-0043",
     "cutoff_min": 200,
     "periods": [
       {
@@ -376,11 +376,11 @@
     ],
     "entries": [
       {
-        "card_id": "cd-0005",
+        "card_id": "cd-0008",
         "participant_id": "bob",
-        "result_id": "re-0008",
+        "result_id": "re-0012",
         "revision": 0,
-        "visit_id": "vi-0006",
+        "visit_id": "vi-0009",
         "station_id": "west",
         "venue_id": "venue-west",
         "period_id": "p1",
@@ -392,9 +392,9 @@
       {
         "card_id": "cd-0001",
         "participant_id": "alice",
-        "result_id": "re-0022",
+        "result_id": "re-0030",
         "revision": 0,
-        "visit_id": "vi-0020",
+        "visit_id": "vi-0027",
         "station_id": "west",
         "venue_id": "venue-west",
         "period_id": "p1",
@@ -404,11 +404,11 @@
         "skipped_reason": null
       },
       {
-        "card_id": "cd-0009",
+        "card_id": "cd-0014",
         "participant_id": "carol",
-        "result_id": "re-0012",
+        "result_id": "re-0018",
         "revision": 0,
-        "visit_id": "vi-0010",
+        "visit_id": "vi-0015",
         "station_id": "east",
         "venue_id": "venue-east",
         "period_id": "p2",
@@ -418,11 +418,11 @@
         "skipped_reason": null
       },
       {
-        "card_id": "cd-0023",
+        "card_id": "cd-0032",
         "participant_id": "erin",
-        "result_id": "re-0027",
+        "result_id": "re-0037",
         "revision": 0,
-        "visit_id": "vi-0026",
+        "visit_id": "vi-0036",
         "station_id": "east",
         "venue_id": "venue-east",
         "period_id": "p2",
@@ -439,7 +439,7 @@
         "deduction_cents": 0,
         "delta_cents": 400,
         "new_payment_cents": 800,
-        "new_payment_id": "pm-0030",
+        "new_payment_id": "pm-0041",
         "occupied_cents": 0,
         "paid_cents": 0,
         "pending_receipt_cents": 0,
@@ -469,7 +469,7 @@
         "deduction_cents": 0,
         "delta_cents": 600,
         "new_payment_cents": 600,
-        "new_payment_id": "pm-0031",
+        "new_payment_id": "pm-0042",
         "occupied_cents": 600,
         "paid_cents": 0,
         "pending_receipt_cents": 600,
@@ -488,9 +488,9 @@
           "paid_from_budget": true,
           "participant_id": "alice",
           "period_id": "p1",
-          "result_id": "re-0022",
+          "result_id": "re-0030",
           "result_revision": 0,
-          "result_seq": 65,
+          "result_seq": 73,
           "revisions": [],
           "score": 90,
           "skipped_reason": null,
@@ -498,7 +498,7 @@
           "subsidy_cents": 600,
           "venue_id": "venue-west",
           "venue_name": "West Studio venue",
-          "visit_id": "vi-0020",
+          "visit_id": "vi-0027",
           "visit_source": "online"
         },
         "before": {
@@ -508,9 +508,9 @@
           "paid_from_budget": true,
           "participant_id": "alice",
           "period_id": "p1",
-          "result_id": "re-0004",
+          "result_id": "re-0006",
           "result_revision": 0,
-          "result_seq": 23,
+          "result_seq": 25,
           "revisions": [],
           "score": 70,
           "skipped_reason": null,
@@ -528,13 +528,13 @@
         "after": {
           "actual_end_min": 170,
           "actual_start_min": 150,
-          "card_id": "cd-0023",
+          "card_id": "cd-0032",
           "paid_from_budget": true,
           "participant_id": "erin",
           "period_id": "p2",
-          "result_id": "re-0027",
+          "result_id": "re-0037",
           "result_revision": 0,
-          "result_seq": 75,
+          "result_seq": 85,
           "revisions": [],
           "score": 81,
           "skipped_reason": null,
@@ -542,28 +542,28 @@
           "subsidy_cents": 400,
           "venue_id": "venue-east",
           "venue_name": "East Gym venue",
-          "visit_id": "vi-0026",
+          "visit_id": "vi-0036",
           "visit_source": "offline"
         },
         "before": null,
-        "card_id": "cd-0023",
+        "card_id": "cd-0032",
         "change": "added"
       }
     ],
     "payment_ids": [
-      "pm-0030",
-      "pm-0031"
+      "pm-0041",
+      "pm-0042"
     ],
     "replayed": false,
     "new_payments": [
       {
-        "id": "pm-0030",
+        "id": "pm-0041",
         "venue_id": "venue-east",
         "amount_cents": 800,
         "status": "pending_receipt"
       },
       {
-        "id": "pm-0031",
+        "id": "pm-0042",
         "venue_id": "venue-west",
         "amount_cents": 600,
         "status": "pending_receipt"
@@ -571,25 +571,25 @@
     ]
   },
   "old_order_lookup": {
-    "settlement_id": "stle-0017",
+    "settlement_id": "stle-0024",
     "alice_then": {
       "venue_id": "venue-north",
       "station_id": "north",
-      "result_id": "re-0004",
+      "result_id": "re-0006",
       "period_id": "p1",
       "actual_start_min": 22,
       "subsidy_cents": 500
     }
   },
   "idempotency": {
-    "settlement_replay_returns": "stle-0032",
+    "settlement_replay_returns": "stle-0043",
     "changed_params_rejected": "request_id_reused",
     "new_request_on_terminal_payment": "payment_terminal",
     "receipt_param_drift_rejected": "request_id_reused",
     "receipt_replay_status": "paid"
   },
   "third_settlement": {
-    "id": "stle-0038",
+    "id": "stle-0051",
     "cutoff_min": 300,
     "periods": [
       {
@@ -628,11 +628,11 @@
     ],
     "entries": [
       {
-        "card_id": "cd-0005",
+        "card_id": "cd-0008",
         "participant_id": "bob",
-        "result_id": "re-0008",
+        "result_id": "re-0012",
         "revision": 0,
-        "visit_id": "vi-0006",
+        "visit_id": "vi-0009",
         "station_id": "west",
         "venue_id": "venue-west",
         "period_id": "p1",
@@ -644,9 +644,9 @@
       {
         "card_id": "cd-0001",
         "participant_id": "alice",
-        "result_id": "re-0022",
+        "result_id": "re-0030",
         "revision": 0,
-        "visit_id": "vi-0020",
+        "visit_id": "vi-0027",
         "station_id": "west",
         "venue_id": "venue-west",
         "period_id": "p1",
@@ -656,11 +656,11 @@
         "skipped_reason": null
       },
       {
-        "card_id": "cd-0009",
+        "card_id": "cd-0014",
         "participant_id": "carol",
-        "result_id": "re-0012",
+        "result_id": "re-0018",
         "revision": 0,
-        "visit_id": "vi-0010",
+        "visit_id": "vi-0015",
         "station_id": "east",
         "venue_id": "venue-east",
         "period_id": "p2",
@@ -670,11 +670,11 @@
         "skipped_reason": null
       },
       {
-        "card_id": "cd-0023",
+        "card_id": "cd-0032",
         "participant_id": "erin",
-        "result_id": "re-0027",
+        "result_id": "re-0037",
         "revision": 0,
-        "visit_id": "vi-0026",
+        "visit_id": "vi-0036",
         "station_id": "east",
         "venue_id": "venue-east",
         "period_id": "p2",
@@ -684,11 +684,11 @@
         "skipped_reason": null
       },
       {
-        "card_id": "cd-0033",
+        "card_id": "cd-0044",
         "participant_id": "frank",
-        "result_id": "re-0036",
+        "result_id": "re-0048",
         "revision": 0,
-        "visit_id": "vi-0034",
+        "visit_id": "vi-0045",
         "station_id": "north",
         "venue_id": "venue-north",
         "period_id": "p3",
@@ -750,13 +750,13 @@
         "after": {
           "actual_end_min": 230,
           "actual_start_min": 210,
-          "card_id": "cd-0033",
+          "card_id": "cd-0044",
           "paid_from_budget": false,
           "participant_id": "frank",
           "period_id": "p3",
-          "result_id": "re-0036",
+          "result_id": "re-0048",
           "result_revision": 0,
-          "result_seq": 96,
+          "result_seq": 108,
           "revisions": [],
           "score": 77,
           "skipped_reason": "insufficient_period_budget",
@@ -764,11 +764,11 @@
           "subsidy_cents": 500,
           "venue_id": "venue-north",
           "venue_name": "North Hall venue",
-          "visit_id": "vi-0034",
+          "visit_id": "vi-0045",
           "visit_source": "online"
         },
         "before": null,
-        "card_id": "cd-0033",
+        "card_id": "cd-0044",
         "change": "added"
       }
     ],
@@ -780,7 +780,7 @@
     {
       "amount_cents": 400,
       "created_cutoff_min": 200,
-      "id": "pm-0014",
+      "id": "pm-0021",
       "money_unit": "cent",
       "receipt": {
         "action": "returned",
@@ -788,7 +788,7 @@
         "request_id": "receipt-east-1"
       },
       "request_id": "settle-1",
-      "settlement_id": "stle-0017",
+      "settlement_id": "stle-0024",
       "status": "returned",
       "venue_id": "venue-east",
       "venue_name": "East Gym venue"
@@ -796,7 +796,7 @@
     {
       "amount_cents": 500,
       "created_cutoff_min": 200,
-      "id": "pm-0015",
+      "id": "pm-0022",
       "money_unit": "cent",
       "receipt": {
         "action": "paid",
@@ -804,7 +804,7 @@
         "request_id": "receipt-north-1"
       },
       "request_id": "settle-1",
-      "settlement_id": "stle-0017",
+      "settlement_id": "stle-0024",
       "status": "paid",
       "venue_id": "venue-north",
       "venue_name": "North Hall venue"
@@ -812,11 +812,11 @@
     {
       "amount_cents": 600,
       "created_cutoff_min": 200,
-      "id": "pm-0016",
+      "id": "pm-0023",
       "money_unit": "cent",
       "receipt": null,
       "request_id": "settle-1",
-      "settlement_id": "stle-0017",
+      "settlement_id": "stle-0024",
       "status": "pending_receipt",
       "venue_id": "venue-west",
       "venue_name": "West Studio venue"
@@ -824,11 +824,11 @@
     {
       "amount_cents": 800,
       "created_cutoff_min": 200,
-      "id": "pm-0030",
+      "id": "pm-0041",
       "money_unit": "cent",
       "receipt": null,
       "request_id": "settle-2",
-      "settlement_id": "stle-0032",
+      "settlement_id": "stle-0043",
       "status": "pending_receipt",
       "venue_id": "venue-east",
       "venue_name": "East Gym venue"
@@ -836,11 +836,11 @@
     {
       "amount_cents": 600,
       "created_cutoff_min": 200,
-      "id": "pm-0031",
+      "id": "pm-0042",
       "money_unit": "cent",
       "receipt": null,
       "request_id": "settle-2",
-      "settlement_id": "stle-0032",
+      "settlement_id": "stle-0043",
       "status": "pending_receipt",
       "venue_id": "venue-west",
       "venue_name": "West Studio venue"
@@ -852,13 +852,13 @@
       {
         "actual_end_min": 50,
         "actual_start_min": 30,
-        "card_id": "cd-0005",
+        "card_id": "cd-0008",
         "paid_from_budget": true,
         "participant_id": "bob",
         "period_id": "p1",
-        "result_id": "re-0008",
+        "result_id": "re-0012",
         "result_revision": 0,
-        "result_seq": 34,
+        "result_seq": 38,
         "revisions": [],
         "score": 75,
         "skipped_reason": null,
@@ -866,7 +866,7 @@
         "subsidy_cents": 600,
         "venue_id": "venue-west",
         "venue_name": "West Studio venue",
-        "visit_id": "vi-0006",
+        "visit_id": "vi-0009",
         "visit_source": "online"
       },
       {
@@ -876,9 +876,9 @@
         "paid_from_budget": true,
         "participant_id": "alice",
         "period_id": "p1",
-        "result_id": "re-0022",
+        "result_id": "re-0030",
         "result_revision": 0,
-        "result_seq": 65,
+        "result_seq": 73,
         "revisions": [],
         "score": 90,
         "skipped_reason": null,
@@ -886,19 +886,19 @@
         "subsidy_cents": 600,
         "venue_id": "venue-west",
         "venue_name": "West Studio venue",
-        "visit_id": "vi-0020",
+        "visit_id": "vi-0027",
         "visit_source": "online"
       },
       {
         "actual_end_min": 130,
         "actual_start_min": 110,
-        "card_id": "cd-0009",
+        "card_id": "cd-0014",
         "paid_from_budget": true,
         "participant_id": "carol",
         "period_id": "p2",
-        "result_id": "re-0012",
+        "result_id": "re-0018",
         "result_revision": 0,
-        "result_seq": 45,
+        "result_seq": 51,
         "revisions": [],
         "score": 65,
         "skipped_reason": null,
@@ -906,19 +906,19 @@
         "subsidy_cents": 400,
         "venue_id": "venue-east",
         "venue_name": "East Gym venue",
-        "visit_id": "vi-0010",
+        "visit_id": "vi-0015",
         "visit_source": "online"
       },
       {
         "actual_end_min": 170,
         "actual_start_min": 150,
-        "card_id": "cd-0023",
+        "card_id": "cd-0032",
         "paid_from_budget": true,
         "participant_id": "erin",
         "period_id": "p2",
-        "result_id": "re-0027",
+        "result_id": "re-0037",
         "result_revision": 0,
-        "result_seq": 75,
+        "result_seq": 85,
         "revisions": [],
         "score": 81,
         "skipped_reason": null,
@@ -926,19 +926,19 @@
         "subsidy_cents": 400,
         "venue_id": "venue-east",
         "venue_name": "East Gym venue",
-        "visit_id": "vi-0026",
+        "visit_id": "vi-0036",
         "visit_source": "offline"
       },
       {
         "actual_end_min": 230,
         "actual_start_min": 210,
-        "card_id": "cd-0033",
+        "card_id": "cd-0044",
         "paid_from_budget": false,
         "participant_id": "frank",
         "period_id": "p3",
-        "result_id": "re-0036",
+        "result_id": "re-0048",
         "result_revision": 0,
-        "result_seq": 96,
+        "result_seq": 108,
         "revisions": [],
         "score": 77,
         "skipped_reason": "insufficient_period_budget",
@@ -946,7 +946,7 @@
         "subsidy_cents": 500,
         "venue_id": "venue-north",
         "venue_name": "North Hall venue",
-        "visit_id": "vi-0034",
+        "visit_id": "vi-0045",
         "visit_source": "online"
       }
     ],
@@ -955,17 +955,17 @@
     "settlements": [
       {
         "cutoff_min": 200,
-        "id": "stle-0017",
+        "id": "stle-0024",
         "request_id": "settle-1"
       },
       {
         "cutoff_min": 200,
-        "id": "stle-0032",
+        "id": "stle-0043",
         "request_id": "settle-2"
       },
       {
         "cutoff_min": 300,
-        "id": "stle-0038",
+        "id": "stle-0051",
         "request_id": "settle-3"
       }
     ],
@@ -1001,7 +1001,7 @@
     "view": "live_recomputed_not_a_settlement"
   },
   "restart": {
-    "replayed_settlement": "stle-0017",
+    "replayed_settlement": "stle-0024",
     "payment_count_before": 5,
     "payment_count_after": 5,
     "receipt_replay_status": "paid"

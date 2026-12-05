@@ -1,0 +1,347 @@
+{
+  "terminals": {
+    "issued": [
+      {
+        "terminal": {
+          "id": "desk-north",
+          "label": "North Hall reception",
+          "scope_version": 1,
+          "station_ids": [
+            "north"
+          ],
+          "status": "active"
+        },
+        "token": "desk-north-secret"
+      },
+      {
+        "terminal": {
+          "id": "desk-west",
+          "label": "West Studio reception",
+          "scope_version": 1,
+          "station_ids": [
+            "west"
+          ],
+          "status": "active"
+        },
+        "token": "desk-west-secret"
+      }
+    ],
+    "listing": {
+      "terminals": [
+        {
+          "id": "desk-north",
+          "label": "North Hall reception",
+          "scope_version": 1,
+          "station_ids": [
+            "north"
+          ],
+          "status": "active"
+        },
+        {
+          "id": "desk-west",
+          "label": "West Studio reception",
+          "scope_version": 1,
+          "station_ids": [
+            "west"
+          ],
+          "status": "active"
+        }
+      ]
+    }
+  },
+  "first_sync": {
+    "page1": {
+      "anchor_seq": 2,
+      "entries": [
+        {
+          "card_id": "cd-0001",
+          "config": [
+            "wheelchair"
+          ],
+          "planned_end_min": 25,
+          "planned_start_min": 5,
+          "segment": "mat",
+          "started": false,
+          "station_id": "north",
+          "variant": "speed-a",
+          "visit_id": "vi-0003"
+        }
+      ],
+      "has_more": true,
+      "next_page": "eyJvIjoxLCJzIjoicnNuLTAwMDkifQ==",
+      "offset": 0,
+      "scope_version": 1,
+      "snapshot_id": "rsn-0009",
+      "terminal_id": "desk-north",
+      "total_entries": 2
+    },
+    "page2": {
+      "anchor_seq": 2,
+      "entries": [
+        {
+          "card_id": "cd-0002",
+          "config": [],
+          "planned_end_min": 25,
+          "planned_start_min": 5,
+          "segment": "mat",
+          "started": false,
+          "station_id": "north",
+          "variant": "speed-a",
+          "visit_id": "vi-0006"
+        }
+      ],
+      "has_more": false,
+      "next_page": null,
+      "offset": 1,
+      "position": "eyJzIjoyLCJ0IjoiZGVzay1ub3J0aCIsInYiOjF9",
+      "scope_version": 1,
+      "snapshot_id": "rsn-0009",
+      "terminal_id": "desk-north",
+      "total_entries": 2
+    }
+  },
+  "closure_catchup": {
+    "north": {
+      "batches": [
+        {
+          "action": "close_station",
+          "added": [],
+          "id": "rb-0017",
+          "removed": [
+            {
+              "station_id": "north",
+              "visit_id": "vi-0003"
+            },
+            {
+              "station_id": "north",
+              "visit_id": "vi-0006"
+            }
+          ],
+          "seq": 5,
+          "updated": []
+        }
+      ],
+      "has_more": false,
+      "next_position": "eyJzIjo1LCJ0IjoiZGVzay1ub3J0aCIsInYiOjF9",
+      "scope_version": 1,
+      "terminal_id": "desk-north"
+    },
+    "west": {
+      "batches": [
+        {
+          "action": "close_station",
+          "added": [
+            {
+              "card_id": "cd-0001",
+              "config": [
+                "wheelchair"
+              ],
+              "planned_end_min": 46,
+              "planned_start_min": 26,
+              "segment": "mat",
+              "started": false,
+              "station_id": "west",
+              "variant": "speed-a",
+              "visit_id": "vi-0013"
+            },
+            {
+              "card_id": "cd-0002",
+              "config": [],
+              "planned_end_min": 66,
+              "planned_start_min": 46,
+              "segment": "mat",
+              "started": false,
+              "station_id": "west",
+              "variant": "speed-a",
+              "visit_id": "vi-0015"
+            }
+          ],
+          "id": "rb-0017",
+          "removed": [],
+          "seq": 5,
+          "updated": []
+        }
+      ],
+      "has_more": false,
+      "next_position": "eyJzIjo1LCJ0IjoiZGVzay13ZXN0IiwidiI6MX0=",
+      "scope_version": 1,
+      "terminal_id": "desk-west"
+    }
+  },
+  "came_and_left": {
+    "batches": [
+      {
+        "action": "admit",
+        "added": [
+          {
+            "card_id": "cd-0018",
+            "config": [],
+            "planned_end_min": 120,
+            "planned_start_min": 100,
+            "segment": "mat",
+            "started": false,
+            "station_id": "west",
+            "variant": "speed-a",
+            "visit_id": "vi-0019"
+          }
+        ],
+        "id": "rb-0021",
+        "removed": [],
+        "seq": 6,
+        "updated": []
+      },
+      {
+        "action": "cancel",
+        "added": [],
+        "id": "rb-0022",
+        "removed": [
+          {
+            "station_id": "west",
+            "visit_id": "vi-0019"
+          }
+        ],
+        "seq": 7,
+        "updated": []
+      }
+    ],
+    "has_more": false,
+    "next_position": "eyJzIjo3LCJ0IjoiZGVzay13ZXN0IiwidiI6MX0=",
+    "scope_version": 1,
+    "terminal_id": "desk-west"
+  },
+  "reassignment": {
+    "moved": {
+      "terminal": {
+        "id": "desk-west",
+        "label": "West Studio reception",
+        "scope_version": 2,
+        "station_ids": [
+          "east"
+        ],
+        "status": "active"
+      }
+    },
+    "stale_page": {
+      "error": {
+        "code": "scope_changed",
+        "message": "station scope changed; clear the local roster and rebuild it with a fresh snapshot"
+      }
+    },
+    "rebuilt": {
+      "anchor_seq": 8,
+      "entries": [
+        {
+          "card_id": "cd-0023",
+          "config": [],
+          "planned_end_min": 30,
+          "planned_start_min": 10,
+          "segment": "back",
+          "started": false,
+          "station_id": "east",
+          "variant": "speed-b",
+          "visit_id": "vi-0024"
+        }
+      ],
+      "has_more": false,
+      "next_page": null,
+      "offset": 0,
+      "position": "eyJzIjo4LCJ0IjoiZGVzay13ZXN0IiwidiI6Mn0=",
+      "scope_version": 2,
+      "snapshot_id": "rsn-0028",
+      "terminal_id": "desk-west",
+      "total_entries": 1
+    }
+  },
+  "access_control": {
+    "foreign_position": {
+      "error": {
+        "code": "position_terminal_mismatch",
+        "message": "position was issued to terminal desk-north and cannot be used here"
+      }
+    },
+    "forged": {
+      "error": {
+        "code": "terminal_token_invalid",
+        "message": "unknown terminal credential"
+      }
+    }
+  },
+  "restart": {
+    "page1": {
+      "anchor_seq": 9,
+      "entries": [
+        {
+          "card_id": "cd-0023",
+          "config": [],
+          "planned_end_min": 30,
+          "planned_start_min": 10,
+          "segment": "back",
+          "started": false,
+          "station_id": "east",
+          "variant": "speed-b",
+          "visit_id": "vi-0024"
+        }
+      ],
+      "has_more": true,
+      "next_page": "eyJvIjoxLCJzIjoicnNuLTAwMzIifQ==",
+      "offset": 0,
+      "scope_version": 2,
+      "snapshot_id": "rsn-0032",
+      "terminal_id": "desk-west",
+      "total_entries": 2
+    },
+    "page2": {
+      "anchor_seq": 9,
+      "entries": [
+        {
+          "card_id": "cd-0018",
+          "config": [],
+          "planned_end_min": 50,
+          "planned_start_min": 30,
+          "segment": "back",
+          "started": false,
+          "station_id": "east",
+          "variant": "speed-b",
+          "visit_id": "vi-0029"
+        }
+      ],
+      "has_more": false,
+      "next_page": null,
+      "offset": 1,
+      "position": "eyJzIjo5LCJ0IjoiZGVzay13ZXN0IiwidiI6Mn0=",
+      "scope_version": 2,
+      "snapshot_id": "rsn-0032",
+      "terminal_id": "desk-west",
+      "total_entries": 2
+    },
+    "catchup": {
+      "batches": [
+        {
+          "action": "admit",
+          "added": [
+            {
+              "card_id": "cd-0077",
+              "config": [],
+              "planned_end_min": 55,
+              "planned_start_min": 40,
+              "segment": "hall",
+              "started": false,
+              "station_id": "east",
+              "variant": "acc-1",
+              "visit_id": "vi-0078"
+            }
+          ],
+          "id": "rb-0080",
+          "removed": [],
+          "seq": 10,
+          "updated": []
+        }
+      ],
+      "has_more": false,
+      "next_position": "eyJzIjoxMCwidCI6ImRlc2std2VzdCIsInYiOjJ9",
+      "scope_version": 2,
+      "terminal_id": "desk-west"
+    }
+  },
+  "assertions": "all demo facts asserted inline"
+}

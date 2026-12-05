@@ -30,6 +30,9 @@ EQUIP_REQUESTS = "equip_requests"
 EQUIP_PLANS = "equip_plans"
 EQUIP_HANDOFFS = "equip_handoffs"
 EQUIP_CLOCKS = "equip_clocks"
+TERMINALS = "terminals"
+ROSTER_BATCHES = "roster_batches"
+ROSTER_SNAPSHOTS = "roster_snapshots"
 
 PREFIX = {
     STATIONS: "st",
@@ -50,6 +53,9 @@ PREFIX = {
     EQUIP_PLANS: "ep",
     EQUIP_HANDOFFS: "ho",
     EQUIP_CLOCKS: "ecl",
+    TERMINALS: "tm",
+    ROSTER_BATCHES: "rb",
+    ROSTER_SNAPSHOTS: "rsn",
 }
 
 
@@ -79,6 +85,9 @@ class Store:
         self.equip_plans: dict = {}
         self.equip_handoffs: dict = {}
         self.equip_clocks: dict = {}
+        self.terminals: dict = {}
+        self.roster_batches: dict = {}
+        self.roster_snapshots: dict = {}
         self.seq = 0
         self._io = threading.Lock()
         if path:
@@ -111,6 +120,9 @@ class Store:
             EQUIP_PLANS: self.equip_plans,
             EQUIP_HANDOFFS: self.equip_handoffs,
             EQUIP_CLOCKS: self.equip_clocks,
+            TERMINALS: self.terminals,
+            ROSTER_BATCHES: self.roster_batches,
+            ROSTER_SNAPSHOTS: self.roster_snapshots,
         }
 
     # -------------------------------------------------------------- allocation

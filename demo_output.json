@@ -22,19 +22,19 @@
           "wheelchair"
         ],
         "counted": true,
-        "id": "re-0018",
+        "id": "re-0028",
         "note": "",
         "participant_id": "alice",
         "reason": "",
         "revision": 0,
         "score": 97,
         "segment": "mat",
-        "seq": 63,
+        "seq": 73,
         "source": "online",
         "station_id": "west",
         "superseded": false,
         "variant": "speed-a",
-        "visit_id": "vi-0016"
+        "visit_id": "vi-0025"
       }
     ],
     "score": 97,
@@ -72,7 +72,7 @@
         "card_id": "cd-0001",
         "card_status": "complete",
         "challenge_id": "speed",
-        "counted_result_id": "re-0018",
+        "counted_result_id": "re-0028",
         "counted_station_id": "west",
         "score": 97
       }
@@ -86,7 +86,7 @@
         "card_id": "cd-0002",
         "card_status": "complete",
         "challenge_id": "speed",
-        "counted_result_id": "re-0020",
+        "counted_result_id": "re-0031",
         "counted_station_id": "west",
         "score": 93
       }
@@ -107,19 +107,19 @@
           "config_list": [],
           "detail": {
             "granted_config": [],
-            "granted_seq": "rs-0013",
+            "granted_seq": "rs-0019",
             "granted_variant": "speed-a",
             "granted_window": [
               46,
               66
             ],
-            "visit_id": "vi-0012"
+            "visit_id": "vi-0018"
           },
           "end_min": 66,
           "id": "kiosk-17-bob",
           "participant_id": "bob",
           "reason": "",
-          "result_id": "re-0020",
+          "result_id": "re-0031",
           "score": 93,
           "segment": "mat",
           "start_min": 46,
@@ -127,7 +127,7 @@
           "station_id": "west",
           "status": "accepted",
           "variant": "speed-a",
-          "visit_id": "vi-0019"
+          "visit_id": "vi-0030"
         },
         "status": "accepted"
       }
@@ -153,7 +153,7 @@
         "action": "done",
         "card_id": "cd-0001",
         "challenge_id": "speed",
-        "counted_result_id": "re-0018",
+        "counted_result_id": "re-0028",
         "score": 97,
         "title": "Speed Run"
       }
@@ -176,7 +176,7 @@
         "action": "done",
         "card_id": "cd-0002",
         "challenge_id": "speed",
-        "counted_result_id": "re-0020",
+        "counted_result_id": "re-0031",
         "score": 93,
         "title": "Speed Run"
       }
